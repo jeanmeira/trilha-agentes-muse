@@ -1,4 +1,4 @@
-/* Trilha Agêntica — conteúdo didático. Edite aqui para adicionar módulos. */
+/* Trilha Agêntica: conteúdo didático. Edite aqui para adicionar módulos. */
 window.TRILHA = {
   titulo: "Trilha Agêntica",
   subtitulo: "Agentes pessoais com Muse, MCP, Poppy e comércio agêntico",
@@ -12,212 +12,212 @@ window.TRILHA = {
   modulos: [
     {
       id: "despertar", numero: 1, icone: "DES", cor: "#e6007e",
-      titulo: "O Despertar do Agente Pessoal",
-      promessa: "Entenda por que um agente pessoal não é só um chatbot com outro nome.",
+      titulo: "O que um agente pessoal faz",
+      promessa: "A diferença entre responder perguntas e cuidar de um assunto até o fim.",
       badge: { nome: "Primeiro Contato", icone: "CARIMBO" },
       licoes: [
         {
-          titulo: "Chatbot responde. Agente resolve.",
-          analogia: "Um chatbot é como um balcão de informações: você pergunta, ele responde, e o trabalho continua seu. Um agente pessoal é como um mordomo de confiança: ele conhece suas preferências, tem as chaves que você autorizou, executa a tarefa inteira e volta com o resultado — pedindo sua aprovação só no que importa.",
-          texto: "O Muse é o agente pessoal da Meta: tem computador próprio, navegador, memória persistente e trabalha em segundo plano. Ele não só sugere um roteiro de viagem — ele monitora preços toda semana, confere o award ao vivo antes de você transferir pontos e te avisa só quando aparece algo que realmente cabe no seu orçamento.",
-          exemplo: "“Me avise quando surgir uma oportunidade real de usar meus pontos para a Europa.” O agente agenda a verificação, pesquisa, confere ao vivo e só interrompe você com valores, datas e prazo.",
-          prompt: "Planeje algo para mim usando o que você já sabe sobre mim e me avise quando aparecer uma oportunidade real."
+          titulo: "Responder é só o começo",
+          analogia: "Um balcão de informações responde sua pergunta e você sai de lá com o trabalho todo nas costas. Um agente pessoal funciona mais como alguém da sua confiança a quem você entrega um assunto: ele sabe do que você gosta, tem acesso ao que você liberou e só volta quando tem resultado ou quando precisa do seu ok.",
+          texto: "O Muse, agente pessoal da Meta, tem computador e navegador próprios, guarda memória entre conversas e consegue trabalhar enquanto você faz outra coisa. Na prática, isso muda o tipo de pedido. Em vez de pedir um roteiro de viagem, você pode pedir para ele acompanhar preços toda semana, conferir o valor real de um resgate com pontos antes de qualquer transferência e só te chamar quando aparecer algo que caiba no orçamento.",
+          exemplo: "Você diz: me avise quando der para usar meus pontos numa viagem para a Europa sem desperdiçar. Ele agenda a checagem, pesquisa, confere o preço na fonte e, se achar algo, te manda valores, datas e o prazo da promoção.",
+          prompt: "Cuide de um assunto meu por alguns dias e só me chame quando tiver algo concreto para eu decidir."
         },
         {
-          titulo: "Memória é o superpoder silencioso",
-          analogia: "Sem memória, cada conversa é um primeiro encontro. Com memória, é uma relação: o agente lembra do seu saldo, das suas datas, do que você já tentou e do que deu errado.",
-          texto: "Memória boa não é gravar tudo — é guardar o que muda a próxima decisão: preferências, restrições, compromissos e correções. E ela precisa ser corrigível: quando um fato muda, o agente atualiza o registro em vez de repetir o erro.",
-          exemplo: "Você corrigiu uma informação uma vez. Na próxima conversa, o agente já parte do fato corrigido, sem você precisar repetir.",
-          prompt: "O que você lembra sobre mim e sobre o que estamos fazendo juntos?"
+          titulo: "Memória que presta",
+          analogia: "Conversar com alguém sem memória é repetir a mesma apresentação toda vez. Com memória, a conversa continua de onde parou.",
+          texto: "Memória útil não é guardar tudo o que foi dito. É guardar o que afeta a próxima decisão: seu saldo de pontos, as datas em que você pode viajar, uma preferência que você já declarou, um erro que já foi corrigido. E quando um fato muda, o registro muda junto. Agente que repete um erro antigo depois de corrigido não tem memória, tem teimosia.",
+          exemplo: "Você avisa uma vez que não tem certo clube de pontos. Daí em diante, as contas de bônus já saem com o percentual certo, sem você precisar lembrar ninguém.",
+          prompt: "Me mostre o que você guardou sobre mim e sobre o que estamos fazendo. Quero corrigir o que estiver errado."
         },
         {
-          titulo: "Autonomia com coleira inteligente",
-          analogia: "Dar autonomia a um agente é como dar o cartão para um assistente: você define limite, categoria e quando ele deve ligar antes de passar. Liberdade sem limite é risco; limite sem liberdade é só um formulário.",
-          texto: "O desenho certo separa três zonas: o agente faz sozinho o reversível (pesquisar, comparar, rascunhar), pede aprovação para o consequente (comprar, enviar, transferir) e nunca faz o proibido (expor segredos, ignorar um limite seu).",
-          exemplo: "Pesquisar voos e comparar preços: sozinho. Transferir 230 mil pontos: só com seu sim, depois de conferir o preço ao vivo.",
-          prompt: "Antes de qualquer compra ou envio em meu nome, me mostre o resumo e peça minha aprovação."
+          titulo: "Até onde ele pode ir sozinho",
+          analogia: "Entregar autonomia a um agente lembra entregar o cartão a um assistente. Você combina o limite, o tipo de compra e em que situação ele liga antes de passar no caixa.",
+          texto: "Um arranjo que funciona separa o trabalho em três faixas. Pesquisar, comparar e preparar rascunho ele faz sozinho, porque dá para desfazer. Comprar, enviar mensagem em seu nome e transferir pontos só depois do seu sim. E tem o que não entra em negociação, como expor uma senha ou passar por cima de um limite que você definiu.",
+          exemplo: "Comparar voos entre três programas de pontos: ele faz e te mostra a conta. Transferir 230 mil pontos para aproveitar um bônus que vence amanhã: ele mostra a conta primeiro e espera você aprovar.",
+          prompt: "Antes de comprar, enviar ou transferir qualquer coisa em meu nome, me mostre o resumo e espere meu ok."
         }
       ],
       quiz: [
-        { pergunta: "Qual é a diferença central entre chatbot e agente pessoal?", opcoes: ["O agente usa emojis", "O agente executa tarefas inteiras, com memória e ferramentas, dentro dos seus limites", "O agente responde mais rápido", "Não há diferença"], correta: 1, explica: "Resposta é só a superfície. O agente planeja, usa ferramentas, trabalha em segundo plano e entrega o resultado." },
-        { pergunta: "Para que serve a memória persistente?", opcoes: ["Decorar a conversa", "Guardar o que muda a próxima decisão e não fazer você repetir contexto", "Substituir o histórico do navegador", "Armazenar senhas"], correta: 1, explica: "Memória boa é seletiva, corrigível e orientada à decisão. Senha, nunca: isso vai para cofre seguro." },
-        { pergunta: "Num desenho seguro, o que o agente faz sozinho?", opcoes: ["Comprar qualquer coisa", "Transferir pontos", "Pesquisar, comparar e rascunhar — o reversível", "Nada, sempre pergunta tudo"], correta: 2, explica: "Autonomia no reversível, aprovação no consequente. É assim que se ganha velocidade sem perder controle." },
-        { pergunta: "O agente achou uma promoção que termina hoje, mas não conferiu o preço final. O que ele deve fazer?", opcoes: ["Transferir rápido para não perder", "Avisar como oportunidade confirmada", "Conferir o preço ao vivo antes de alertar, ou alertar deixando claro o que falta verificar", "Ignorar para sempre"], correta: 2, explica: "Bônus sozinho não é oportunidade. Sem preço ao vivo que caiba no seu limite, não há o que comemorar." }
+        { pergunta: "O que separa um agente pessoal de um chatbot comum?", opcoes: ["Ele usa mais emojis", "Ele leva uma tarefa até o fim, com memória e ferramentas, respeitando os limites que você deu", "Ele responde mais rápido", "Nada, é só o nome"], correta: 1, explica: "Responder bem é a parte fácil. O trabalho do agente é planejar, executar em segundo plano e entregar o assunto resolvido." },
+        { pergunta: "Para que serve a memória entre conversas?", opcoes: ["Para enfeitar a conversa", "Para você não precisar repetir contexto e para as próximas decisões já nascerem certas", "Para guardar suas senhas", "Para substituir o histórico do navegador"], correta: 1, explica: "Memória boa guarda o que muda a próxima decisão. Senha fica em cofre, longe da conversa." },
+        { pergunta: "Num arranjo seguro, o que o agente pode fazer sem te perguntar?", opcoes: ["Comprar o que achar melhor", "Transferir seus pontos", "Pesquisar, comparar preços e preparar rascunhos", "Nada, ele pergunta tudo"], correta: 2, explica: "O que dá para desfazer, ele faz. O que mexe com dinheiro ou com seu nome espera sua aprovação." },
+        { pergunta: "Apareceu um bônus de transferência que vence hoje, mas o agente ainda não conferiu quanto custa a passagem em pontos. Qual é a conduta certa?", opcoes: ["Transferir correndo para não perder o bônus", "Te avisar que achou uma oportunidade imperdível", "Conferir o preço real antes de te chamar, ou te chamar deixando claro o que ainda falta conferir", "Esperar a próxima promoção sem falar nada"], correta: 2, explica: "Bônus alto com passagem caríssima continua sendo mau negócio. Sem preço conferido, não existe oportunidade para anunciar." }
       ]
     },
     {
       id: "mcp", numero: 2, icone: "MCP", cor: "#0a9d58",
-      titulo: "MCP: a Tomada Universal",
-      promessa: "Como um agente ganha mãos: ferramentas, dados e contexto com um padrão só.",
+      titulo: "MCP, a tomada que faltava",
+      promessa: "Como um agente passa a usar sistemas de verdade, sem gambiarra para cada um.",
       badge: { nome: "Eletricista de Agentes", icone: "CARIMBO" },
       licoes: [
         {
-          titulo: "O problema das mil tomadas",
-          analogia: "Imagine que cada eletrodoméstico tivesse um plugue diferente e você precisasse de um adaptador artesanal para cada um. Era assim conectar IA a sistemas: uma integração sob medida para cada ferramenta, para cada modelo.",
-          texto: "O Model Context Protocol (MCP), criado pela Anthropic e hoje um padrão aberto, é a tomada universal: um servidor MCP expõe ferramentas, recursos e prompts de um sistema; qualquer cliente compatível — Muse, outros agentes, IDEs — consegue usar sem integração artesanal.",
-          exemplo: "Um servidor MCP do GitHub expõe “listar repositórios”, “ler arquivo” e “abrir PR”. O agente chama a ferramenta certa, com parâmetros estruturados, em vez de fingir que clicou num site.",
+          titulo: "Cada sistema com seu plugue",
+          analogia: "Já houve um tempo em que cada aparelho tinha um plugue próprio e a gaveta vivia cheia de adaptadores. Ligar uma IA a um sistema era parecido: cada combinação de modelo e ferramenta pedia uma integração feita à mão.",
+          texto: "O Model Context Protocol, o MCP, foi criado pela Anthropic e virou um padrão aberto. A ideia é simples de explicar. Um sistema publica um servidor MCP dizendo o que sabe fazer, e qualquer agente compatível consegue usar aquilo sem integração sob medida. O Muse usa MCP, e outros agentes e editores de código também.",
+          exemplo: "Um servidor MCP do GitHub oferece operações como listar repositórios, ler um arquivo e abrir um pull request. O agente chama a operação com parâmetros organizados, em vez de tentar clicar numa página feita para gente.",
           prompt: "Liste meus repositórios no GitHub e analise o README de um deles."
         },
         {
-          titulo: "Ferramentas, recursos e prompts",
-          analogia: "Pense numa oficina bem organizada: ferramentas são as chaves que executam; recursos são os manuais e peças na prateleira; prompts são receitas prontas de tarefas comuns.",
-          texto: "No MCP, tools executam ações (buscar, criar, atualizar), resources expõem dados para leitura (arquivos, registros, documentos) e prompts oferecem fluxos reutilizáveis. Separar leitura de escrita permite dar permissão fina: ler tudo, escrever só com aprovação.",
-          exemplo: "Ler seus arquivos e issues: liberado. Abrir um pull request ou fazer merge: cada escrita pede seu sim.",
-          prompt: "Leia o arquivo principal do meu projeto e me diga o que dá para melhorar, sem alterar nada ainda."
+          titulo: "Ferramenta, dado e receita",
+          analogia: "Numa oficina, tem a chave que aperta o parafuso, tem o manual na prateleira e tem aquela receita anotada que todo mundo usa para o serviço de sempre. O MCP separa as coisas do mesmo jeito.",
+          texto: "Ferramentas executam: buscar, criar, atualizar. Recursos são dados que o agente pode ler, como arquivos e registros. Prompts são fluxos prontos para tarefas repetidas. Essa separação importa na hora da permissão. Você pode deixar o agente ler bastante e só escrever quando você autorizar, caso a caso.",
+          exemplo: "Ler seus arquivos e suas issues, liberado. Abrir um pull request pedindo sua revisão, com seu ok. Fazer merge direto na branch principal, nem pensar sem você ver antes.",
+          prompt: "Leia o arquivo principal do meu projeto e me diga o que dá para melhorar. Não altere nada ainda."
         },
         {
-          titulo: "Por que padrão aberto muda o jogo",
-          analogia: "Quando a tomada vira padrão, qualquer fabricante pode fazer o aparelho. Quando o protocolo é aberto, qualquer empresa pode expor suas capacidades uma vez e ser usada por todos os agentes.",
-          texto: "É o efeito rede dos protocolos: mais servidores MCP atraem mais clientes, e vice-versa. Para o comércio, isso significa que catálogo, carrinho e pedidos podem virar ferramentas que o agente chama com segurança, em vez de raspar páginas feitas para olhos humanos.",
-          exemplo: "Uma loja expõe via MCP: buscar_produto, montar_carrinho, consultar_pedido. O agente compra pela API, não pelo HTML.",
-          prompt: "Se uma loja expusesse ferramentas para agentes, quais você usaria para comprar em meu nome?"
+          titulo: "Padrão aberto muda a conta",
+          analogia: "Quando a tomada vira padrão, qualquer fabricante entra no mercado. Com protocolo aberto acontece o mesmo: a empresa expõe o serviço uma vez e todos os agentes conseguem usar.",
+          texto: "Isso cria um ciclo. Quanto mais sistemas publicam servidores MCP, mais útil fica para um agente saber falar MCP. E quanto mais agentes falam MCP, mais vale a pena publicar. Para o comércio, o efeito é bem concreto: catálogo, carrinho e pedido viram operações que o agente chama de forma estruturada, sem precisar raspar página nem fingir clique.",
+          exemplo: "Uma loja publica operações de buscar produto, montar carrinho e consultar pedido. Seu agente compra por essa via, com preço e estoque vindos da fonte.",
+          prompt: "Se uma loja oferecesse operações próprias para agentes, o que você precisaria para comprar em meu nome com segurança?"
         }
       ],
       quiz: [
-        { pergunta: "O MCP resolve principalmente o quê?", opcoes: ["A cor da interface", "Conectar agentes a ferramentas e dados com um padrão comum", "Treinar modelos maiores", "Substituir a internet"], correta: 1, explica: "MCP é a camada de ferramentas e contexto: uma tomada universal entre agentes e sistemas." },
-        { pergunta: "Num servidor MCP, uma tool é…", opcoes: ["Um texto decorativo", "Uma ação executável com parâmetros estruturados", "Um tipo de senha", "Um modelo de IA"], correta: 1, explica: "Tools executam. Resources expõem dados para leitura. Prompts são fluxos reutilizáveis." },
-        { pergunta: "Por que separar leitura de escrita nas permissões?", opcoes: ["Para deixar mais lento", "Para o agente ler livremente e só escrever com aprovação", "Porque leitura é proibida", "Não faz diferença"], correta: 1, explica: "Permissão fina é o que permite autonomia segura: explorar sem medo, alterar com controle." },
-        { pergunta: "Uma loja com MCP bem feito permite ao agente…", opcoes: ["Raspar HTML escondido", "Chamar buscar_produto e montar_carrinho pela API", "Ignorar preços", "Pagar sem limite"], correta: 1, explica: "Comércio para agentes é API estruturada, não automação frágil de página." }
+        { pergunta: "Qual problema o MCP resolve?", opcoes: ["A aparência das interfaces", "Conectar agentes a ferramentas e dados sem uma integração artesanal para cada sistema", "Treinar modelos maiores", "Acelerar a internet"], correta: 1, explica: "É a camada que liga o agente ao mundo real: sistemas publicam o que sabem fazer e o agente usa." },
+        { pergunta: "Num servidor MCP, uma ferramenta é...", opcoes: ["Um texto de ajuda", "Uma ação que o agente pode executar, com parâmetros definidos", "Um tipo de senha", "Um modelo de IA menor"], correta: 1, explica: "Ferramenta executa. Recurso é dado para leitura. Prompt é fluxo reutilizável." },
+        { pergunta: "Por que separar permissão de leitura e de escrita?", opcoes: ["Para deixar tudo mais lento", "Para o agente poder investigar à vontade e só alterar algo com sua aprovação", "Porque ler é proibido", "Não faz diferença nenhuma"], correta: 1, explica: "É o que permite autonomia sem susto: explorar é livre, mexer no que importa passa por você." },
+        { pergunta: "Com MCP bem feito, uma loja permite que o agente...", opcoes: ["Raspe o HTML escondido", "Busque produtos e monte o carrinho por operações próprias para isso", "Ignore o preço final", "Pague sem limite"], correta: 1, explica: "Compra por agente pede estrutura: preço, estoque e condições vindos direto do sistema da loja." }
       ]
     },
     {
       id: "poppy", numero: 3, icone: "POP", cor: "#f29900",
-      titulo: "Poppy: o Crachá e a Procuração",
-      promessa: "Como seu agente se apresenta a uma empresa, prova quem representa e respeita seus limites.",
+      titulo: "Poppy, o crachá do agente",
+      promessa: "Como seu agente se apresenta a uma empresa e prova até onde pode ir.",
       badge: { nome: "Diplomata Agêntico", icone: "CARIMBO" },
       licoes: [
         {
-          titulo: "Quem é você, agente?",
-          analogia: "Quando um mensageiro bate à porta de uma empresa em seu nome, a recepção precisa saber três coisas: quem ele é, quem ele representa e o que ele está autorizado a fazer. Sem isso, ou barram todo mundo, ou deixam qualquer um entrar.",
-          texto: "O Poppy — Personal Agent Protocol, criado pela Sierra em parceria com a Meta e lançado na versão 1.0 em novembro de 2026 — é esse protocolo de apresentação: um handshake estruturado entre o agente pessoal e a empresa, com identidade verificável, escopos de permissão e sinais de autorização. O Muse procura Poppy primeiro em cada site que visita, e a Shopify já o habilitou para todas as suas lojas.",
-          exemplo: "Seu agente chega a uma companhia aérea e se apresenta: “Sou o agente de Jean, posso consultar reservas e buscar upgrades; pagar, só com aprovação dele.”",
-          prompt: "Quando você visita um site em meu nome, como você se identifica e o que você pode fazer sem me perguntar?"
+          titulo: "Quem está falando em seu nome?",
+          analogia: "Quando alguém chega a uma empresa dizendo que representa você, a recepção quer saber quem é a pessoa, quem ela representa e o que ela pode resolver ali. Sem essas respostas, a empresa só tem duas saídas ruins: barrar todo mundo ou deixar qualquer um entrar.",
+          texto: "O Poppy, sigla de Personal Agent Protocol, foi criado pela Sierra junto com a Meta e chegou à versão 1.0 em novembro de 2026. Ele organiza essa apresentação. O agente se identifica de forma verificável, declara os limites que você deu e a empresa responde com as regras dela. O Muse procura suporte a Poppy logo que visita um site, e a Shopify já ligou o protocolo para as lojas da plataforma.",
+          exemplo: "Seu agente chega a uma companhia aérea e se apresenta mais ou menos assim: trabalho para o Jean, posso consultar a reserva dele e procurar upgrade, mas pagamento só com a aprovação dele.",
+          prompt: "Quando você entra num site em meu nome, como se identifica? E o que pode fazer sem me perguntar?"
         },
         {
-          titulo: "Escopo é a procuração em código",
-          analogia: "Uma procuração boa não diz “faça tudo”. Ela diz: consultar sim, cancelar não; buscar upgrade sim, pagar não; até certo valor sim, acima disso me ligue.",
-          texto: "No Poppy, permissões são granulares e controladas por você, com OAuth por baixo: você concede, reduz ou revoga acessos a qualquer momento. A empresa, por sua vez, declara suas regras no mesmo protocolo — o que aceita de agentes, o que exige confirmação humana e como quer receber feedback.",
-          exemplo: "No banco Mercury, o agente consulta saldo e categoriza gastos, e pode até iniciar uma transferência — mas ela só sai depois de passar pela política de aprovação da conta.",
-          prompt: "Defina comigo: o que você pode consultar sozinho, o que precisa da minha aprovação e o que nunca deve fazer?"
+          titulo: "Permissão com limite escrito",
+          analogia: "Procuração boa não diz faça o que quiser. Ela diz o que pode, o que não pode e até que valor pode.",
+          texto: "No Poppy, as permissões são detalhadas e quem manda nelas é você. Dá para liberar consulta e bloquear cancelamento, liberar busca de upgrade e segurar o pagamento, tudo com OAuth por baixo e com a opção de revogar quando quiser. A empresa também entra no acordo: ela declara o que aceita de agentes e em que ponto exige uma pessoa confirmando.",
+          exemplo: "Num banco que já usa o protocolo, o agente consulta saldo e organiza os gastos do mês. Se ele preparar uma transferência, ela só sai depois de passar pela regra de aprovação da conta.",
+          prompt: "Vamos combinar agora: o que você pode consultar sozinho, o que precisa do meu ok e o que não deve fazer de jeito nenhum?"
         },
         {
-          titulo: "Poppy é a porta, não a loja",
-          analogia: "Poppy é a recepção e o crachá. A prateleira, o carrinho e o caixa continuam sendo da loja. Confundir os dois é como achar que o crachá de visitante deveria processar o pagamento.",
-          texto: "O Poppy cuida do encontro: identidade, permissão e confirmação. A compra em si — catálogo, carrinho, checkout — fica com protocolos de comércio como o UCP. Por baixo, o Poppy se apoia em padrões que você já viu: MCP para ferramentas, OpenAPI para APIs e OAuth para autenticação.",
-          exemplo: "Na Turkish Airlines via Poppy, o agente busca tarifas e upgrades; quem paga é você, aprovando antes. A porta abriu, a loja vendeu, você decidiu.",
-          prompt: "Explique com uma analogia a diferença entre se apresentar a uma empresa e comprar nela."
+          titulo: "A porta não é a loja",
+          analogia: "Crachá de visitante abre a porta e diz onde você pode circular. Ele não processa pagamento nem entrega mercadoria. Misturar as duas coisas só gera confusão.",
+          texto: "O Poppy cuida do encontro entre agente e empresa: identidade, permissão e confirmação. A compra em si fica com protocolos de comércio, como o UCP, que você vai ver na próxima estação. Por baixo, o Poppy reaproveita peças conhecidas. MCP para ferramentas, OpenAPI para descrever APIs e OAuth para autenticação.",
+          exemplo: "Numa companhia aérea com Poppy, o agente pesquisa tarifa e upgrade em seu nome. Quem decide e paga é você. A porta abriu do jeito certo e a venda continuou sendo da empresa.",
+          prompt: "Me explique, com um exemplo do dia a dia, a diferença entre se apresentar a uma empresa e comprar nela."
         }
       ],
       quiz: [
-        { pergunta: "O Poppy é, principalmente…", opcoes: ["Um carrinho de compras", "Um protocolo de apresentação: identidade, permissão e autorização do agente pessoal", "Um cartão de crédito", "Um modelo de linguagem"], correta: 1, explica: "Poppy é a porta e o crachá: quem o agente é, quem representa e o que pode fazer." },
-        { pergunta: "O que são escopos de permissão?", opcoes: ["Descontos", "Limites granulares do que o agente pode fazer, controlados por você", "Tipos de produto", "Senhas compartilhadas"], correta: 1, explica: "Consultar sim, cancelar não; buscar sim, pagar só com aprovação. Procuração em código." },
-        { pergunta: "Quem cuida de catálogo, carrinho e checkout?", opcoes: ["O Poppy sozinho", "Protocolos de comércio como o UCP", "O navegador", "Ninguém"], correta: 1, explica: "Poppy abre a porta com confiança; UCP e similares conduzem a compra." },
-        { pergunta: "Por que a confirmação humana continua no desenho?", opcoes: ["Por nostalgia", "Porque ação consequente — pagar, cancelar, transferir — precisa do seu sim explícito", "Para travar o agente", "Não continua"], correta: 1, explica: "Autonomia boa sabe onde parar e te chamar. É isso que torna o resto confiável." }
+        { pergunta: "O Poppy serve principalmente para...", opcoes: ["Montar o carrinho de compras", "Apresentar o agente à empresa, com identidade e limites verificáveis", "Emitir cartão de crédito", "Treinar o modelo"], correta: 1, explica: "É a parte da confiança no encontro: quem é o agente, quem ele representa e até onde pode ir." },
+        { pergunta: "O que são os escopos de permissão?", opcoes: ["Cupons de desconto", "Os limites detalhados do que o agente pode fazer, definidos e revogáveis por você", "Categorias de produto", "Senhas que você compartilha com a loja"], correta: 1, explica: "Consultar pode, cancelar não. Buscar pode, pagar só com seu ok. Limite escrito, não promessa vaga." },
+        { pergunta: "Quem cuida de catálogo, carrinho e fechamento da compra?", opcoes: ["O Poppy, sozinho", "Protocolos de comércio, como o UCP", "O navegador", "Ninguém, o agente improvisa"], correta: 1, explica: "O Poppy abre a porta com confiança. A compra acontece na camada de comércio." },
+        { pergunta: "Por que a confirmação humana continua existindo nesse desenho?", opcoes: ["Por costume", "Porque pagar, cancelar e transferir são atos que precisam do seu sim explícito", "Para atrasar o agente", "Ela não continua"], correta: 1, explica: "É justamente saber onde parar que torna o resto da autonomia aceitável." }
       ]
     },
     {
       id: "comercio", numero: 4, icone: "COM", cor: "#2d2d7a",
-      titulo: "Comércio Agêntico na Prática",
-      promessa: "UCP, ACP e a jornada completa: descobrir, montar o carrinho e fechar a compra.",
+      titulo: "Comprando por agente",
+      promessa: "UCP e ACP na jornada completa, da busca ao pedido entregue.",
       badge: { nome: "Comprador Profissional", icone: "CARIMBO" },
       licoes: [
         {
-          titulo: "A jornada sem vitrine",
-          analogia: "Comprar por um agente é como mandar um comprador profissional com sua lista, seu orçamento e suas manias: ele não passeia pela loja, ele executa o briefing — e volta com opções comparadas, não com sacolas surpresa.",
-          texto: "Comércio agêntico é a compra conduzida por agentes dentro de limites definidos: descobrir produtos, comparar ofertas, montar carrinho, fechar checkout e acompanhar o pedido. Para isso funcionar entre milhares de lojas, os protocolos padronizam a conversa entre agente e comerciante.",
-          exemplo: "“Ache um tênis de corrida tamanho 42 até R$ 600, de preferência com troca grátis.” O agente busca em várias lojas, compara o total com frete e te apresenta a melhor opção para aprovar.",
-          prompt: "Compare opções de um produto que eu quero, com preço total e prazo, e me mostre antes de comprar."
+          titulo: "Um comprador com briefing",
+          analogia: "Comprar por agente lembra mandar um comprador profissional com sua lista na mão. Ele sabe seu tamanho, seu teto de preço e suas manias. Não passeia pela loja. Volta com as opções comparadas e espera você escolher.",
+          texto: "Comércio agêntico é isso levado para a internet inteira. O agente procura, compara, monta o carrinho, fecha a compra e acompanha a entrega, sempre dentro dos limites que você definiu. Para funcionar em milhares de lojas sem virar bagunça, agente e comerciante precisam falar a mesma língua. É aí que entram os protocolos desta estação.",
+          exemplo: "Você pede um tênis de corrida tamanho 42, até 600 reais, de preferência com troca grátis. Ele compara o total com frete em várias lojas e te mostra a melhor opção antes de qualquer pagamento.",
+          prompt: "Compare opções de um produto que eu quero, com preço total e prazo de entrega, e me mostre antes de comprar."
         },
         {
-          titulo: "UCP: o ciclo completo",
-          analogia: "Se o Poppy é a recepção, o UCP é o balcão completo da loja: catálogo, carrinho, caixa e rastreio, todos falando a mesma língua com qualquer agente.",
-          texto: "O Universal Commerce Protocol, anunciado pelo Google com Shopify e varejistas como Etsy, Target, Walmart e Wayfair, cobre descoberta, carrinho, checkout, vínculo de conta e pedidos. Ele é flexível no transporte: pode rodar sobre REST, MCP ou A2A, e já nasce conversando com AP2 para autorização de pagamento.",
-          exemplo: "Seu agente descobre o produto no catálogo UCP, monta o carrinho, vincula sua conta com OAuth e acompanha a entrega — tudo sem abrir a loja no navegador.",
-          prompt: "Monte um carrinho para mim e me mostre o total com frete antes de fechar."
+          titulo: "UCP cobre a compra inteira",
+          analogia: "Se o Poppy é a recepção, o UCP é a loja funcionando: prateleira, carrinho, caixa e rastreio falando a mesma língua com qualquer agente que apareça.",
+          texto: "O Universal Commerce Protocol foi anunciado pelo Google junto com a Shopify e varejistas como Etsy, Target, Walmart e Wayfair. Ele cobre a busca de produtos, o carrinho, o fechamento, o vínculo com sua conta na loja e o acompanhamento do pedido. Um detalhe prático: ele não prende ninguém a um transporte só. Pode rodar sobre REST, sobre MCP ou sobre A2A, e já conversa com o AP2 na hora de autorizar o pagamento.",
+          exemplo: "Seu agente acha o produto no catálogo, monta o carrinho, vincula sua conta com sua permissão e depois acompanha a entrega, sem você abrir o site da loja.",
+          prompt: "Monte um carrinho para mim e me mostre o total com frete e taxas antes de fechar."
         },
         {
-          titulo: "ACP: checkout delegado",
-          analogia: "No ACP, a loja continua sendo a dona da venda; o agente é o mensageiro autorizado que leva o pedido e uma credencial de pagamento que não expõe seu cartão.",
-          texto: "O Agentic Commerce Protocol, da OpenAI com a Stripe, padroniza como o agente cria e atualiza um checkout com o comerciante e transmite a credencial de pagamento com segurança. É a base de experiências como o checkout instantâneo dentro de uma conversa: você aprova, o agente fecha, a loja cumpre.",
-          exemplo: "Você aprova a compra na conversa; o agente conclui o checkout na loja com um token de pagamento, e seu número de cartão nunca aparece para o comerciante.",
-          prompt: "Quando eu aprovar uma compra, feche o checkout sem expor meus dados de cartão."
+          titulo: "ACP e o checkout delegado",
+          analogia: "No ACP, a loja continua dona da venda. O agente é o mensageiro autorizado: leva o pedido fechado e uma credencial de pagamento que não expõe seu cartão.",
+          texto: "O Agentic Commerce Protocol, da OpenAI com a Stripe, define como o agente cria e atualiza um checkout direto com o comerciante e como a credencial de pagamento viaja com segurança. É a base de compras fechadas dentro de uma conversa. Você aprova, o agente conclui na loja e a loja entrega.",
+          exemplo: "Você aprova a compra na conversa. O agente fecha o pedido na loja usando um token de pagamento. O número do seu cartão nunca chega ao comerciante.",
+          prompt: "Quando eu aprovar uma compra, feche o pedido sem expor meus dados de cartão."
         }
       ],
       quiz: [
-        { pergunta: "Comércio agêntico é…", opcoes: ["Comprar sem pensar", "Agentes descobrindo, comparando e comprando dentro de limites definidos por você", "Um tipo de desconto", "Só para empresas"], correta: 1, explica: "O agente executa o briefing; os limites e a aprovação final continuam seus." },
-        { pergunta: "O UCP cobre principalmente…", opcoes: ["Só o pagamento", "O ciclo completo: catálogo, carrinho, checkout, conta e pedidos", "Só a entrega", "Redes sociais"], correta: 1, explica: "UCP é a semântica completa da compra, com transporte flexível: REST, MCP ou A2A." },
-        { pergunta: "No ACP, quem continua sendo o comerciante oficial?", opcoes: ["O agente", "A loja, que controla produtos e cumpre o pedido", "O modelo de IA", "Ninguém"], correta: 1, explica: "O agente delega o checkout com credencial segura; a venda continua sendo da loja." },
-        { pergunta: "Antes de fechar uma compra por você, o agente deve mostrar…", opcoes: ["Nada", "Produto, total com frete e taxas, prazo e condições — para sua aprovação", "Só o preço do produto", "Um emoji"], correta: 1, explica: "Preço total e condições claras são o mínimo para uma aprovação que vale alguma coisa." }
+        { pergunta: "Comércio agêntico é...", opcoes: ["Comprar por impulso com ajuda de robô", "O agente procurar, comparar e comprar dentro dos limites que você definiu", "Um programa de desconto", "Algo só para empresas"], correta: 1, explica: "O agente executa o briefing. Os limites e a palavra final continuam com você." },
+        { pergunta: "O UCP cobre...", opcoes: ["Só o pagamento", "A compra inteira: catálogo, carrinho, fechamento, conta e pedidos", "Só a entrega", "A divulgação da loja"], correta: 1, explica: "Ele define o significado de cada etapa da compra e aceita vários transportes por baixo." },
+        { pergunta: "No ACP, quem é o comerciante oficial da venda?", opcoes: ["O agente", "A loja, que define os produtos e cumpre o pedido", "O modelo de IA", "A rede social onde a conversa aconteceu"], correta: 1, explica: "O agente delega o fechamento com credencial segura. A venda segue sendo da loja." },
+        { pergunta: "Antes de fechar uma compra por você, o agente precisa te mostrar...", opcoes: ["Nada, ele já sabe", "O produto, o total com frete e taxas, o prazo e as condições de troca", "Só o preço do produto", "Uma foto bonita do produto"], correta: 1, explica: "Aprovação sem total e sem condições não vale muita coisa. É o mínimo para você decidir bem." }
       ]
     },
     {
       id: "confianca", numero: 5, icone: "CON", cor: "#7b2ff7",
-      titulo: "Confiança, Mandatos e Agentes Conversando",
-      promessa: "AP2 e A2A: como provar que você autorizou e como agentes negociam entre si.",
+      titulo: "Prova de autorização e negociação",
+      promessa: "AP2 e A2A: como provar que você aprovou e como agentes conversam entre si.",
       badge: { nome: "Guardião da Confiança", icone: "CARIMBO" },
       licoes: [
         {
-          titulo: "“Ele disse que podia” não basta",
-          analogia: "Se um assistente compra algo caro em seu nome, a loja e o banco vão perguntar: quem autorizou, até quanto, para quê? “Confia” não é prova. Assinatura, sim.",
-          texto: "O Agent Payments Protocol (AP2), apresentado pelo Google e depois doado à FIDO Alliance, resolve isso com mandatos: credenciais assinadas criptograficamente que registram o que você aprovou — um mandato para o checkout e outro para o pagamento. Assim, comerciante e rede de pagamento verificam se o agente respeitou seus limites.",
-          exemplo: "Você autoriza: “até R$ 600, tênis de corrida, nesta semana”. O mandato carrega exatamente isso. Fora disso, a compra não se sustenta.",
-          prompt: "Para compras acima de um valor que eu definir, peça minha aprovação explícita e registre o que eu autorizei."
+          titulo: "Ele disse que podia não é prova",
+          analogia: "Se um assistente aparece com uma compra cara feita em seu nome, a loja e o banco vão querer saber quem autorizou, até quanto e para quê. A palavra dele não basta. Assinatura basta.",
+          texto: "O Agent Payments Protocol, o AP2, foi apresentado pelo Google e depois doado à FIDO Alliance. Ele trabalha com mandatos, que são registros assinados digitalmente do que você aprovou. Um mandato cobre o fechamento da compra e outro cobre o pagamento. Com isso, a loja e a rede de pagamento conseguem verificar se o agente ficou dentro do combinado.",
+          exemplo: "Você autoriza um tênis de corrida até 600 reais, válido nesta semana. O mandato guarda exatamente isso. Se o agente tentar passar do valor, a compra não se sustenta.",
+          prompt: "Para compras acima do valor que eu definir, peça minha aprovação e guarde o registro do que eu autorizei."
         },
         {
-          titulo: "A2A: seu agente falando com o agente da loja",
-          analogia: "Hoje você fala com o atendente. Amanhã, seu agente fala com o agente da empresa: um defende seu orçamento e prazo, o outro defende estoque e margem — e os dois registram o acordo.",
-          texto: "O protocolo Agent2Agent (A2A) padroniza essa conversa entre agentes de lados diferentes. Combinado com MCP (ferramentas), Poppy (identidade e permissão) e UCP/ACP (compra), ele completa a pilha: cada protocolo responde a uma pergunta diferente, e eles se encaixam em camadas.",
-          exemplo: "Seu agente negocia com o agente da companhia aérea um upgrade dentro do seu teto; você só entra para aprovar o pagamento.",
+          titulo: "Seu agente conversando com o agente da loja",
+          analogia: "Hoje é você quem fala com o atendente. O passo seguinte é o seu agente falar com o agente da empresa. Um defende seu orçamento e seu prazo, o outro defende estoque e margem, e o acordo fica registrado.",
+          texto: "O protocolo Agent2Agent, o A2A, organiza essa conversa entre agentes de lados diferentes. Ele não substitui os outros protocolos. Cada um responde a uma pergunta. MCP liga o agente às ferramentas, Poppy cuida da apresentação, UCP e ACP conduzem a compra, AP2 prova a autorização e o A2A deixa os dois lados negociarem.",
+          exemplo: "Seu agente negocia um upgrade com o agente da companhia aérea dentro do teto que você deu. Você só entra na conversa para aprovar o pagamento.",
           prompt: "Negocie por mim dentro do meu teto e só me chame para aprovar o resultado."
         },
         {
-          titulo: "A pilha inteira, numa frase por camada",
-          analogia: "Pense num prédio: MCP é a fiação e as tomadas, Poppy é a portaria com crachá, UCP/ACP são as lojas, AP2 é o cartório que registra sua autorização, e A2A é o interfone entre apartamentos.",
-          texto: "MCP: como o agente chama ferramentas e lê dados. Poppy: quem o agente é e o que pode fazer. UCP/ACP: como a compra acontece. AP2: como provar que você autorizou. A2A: como agentes conversam entre si. Quem entende a pilha para de tratar protocolo como torcida e passa a desenhar sistema.",
-          exemplo: "Numa compra completa: Poppy apresenta, MCP/UCP busca e monta, você aprova, AP2 registra o mandato, ACP/UCP fecha, A2A acompanha com o agente da loja.",
-          prompt: "Desenhe para mim, camada por camada, como uma compra por agente aconteceria com segurança."
+          titulo: "Juntando as peças",
+          analogia: "Vale pensar num prédio. O MCP é a fiação, o Poppy é a portaria que confere o crachá, as lojas do térreo funcionam com UCP e ACP, o AP2 é o cartório que registra sua autorização e o A2A é o interfone entre os apartamentos.",
+          texto: "Numa compra completa, a ordem fica mais ou menos assim. O Poppy apresenta seu agente à loja. Com MCP e UCP ele busca, compara e monta o carrinho. Você olha o total e aprova. O AP2 registra essa aprovação num mandato assinado. O fechamento acontece via ACP ou UCP, e o acompanhamento do pedido pode seguir em conversa entre agentes pelo A2A. Quem enxerga as camadas para de tratar protocolo como time de futebol e começa a desenhar sistema.",
+          exemplo: "Repare que nenhuma camada faz tudo sozinha. É a combinação que permite comprar sem você abrir o site e sem a loja precisar confiar no escuro.",
+          prompt: "Me mostre, etapa por etapa, como uma compra feita por agente aconteceria com segurança."
         }
       ],
       quiz: [
-        { pergunta: "O AP2 serve para…", opcoes: ["Achar produtos", "Provar, com mandatos assinados, que você autorizou aquela compra e pagamento", "Entregar pacotes", "Traduzir páginas"], correta: 1, explica: "Autorização verificável é o que separa agente confiável de agente solto." },
-        { pergunta: "Um mandato bem feito registra…", opcoes: ["Sua senha", "O que você aprovou: item, limite de valor e condições", "Seu histórico inteiro", "Nada"], correta: 1, explica: "Mandato é procuração específica e assinada, não carta branca." },
-        { pergunta: "O A2A padroniza…", opcoes: ["A conversa entre agentes de lados diferentes", "O design da loja", "O frete", "A senha do Wi-Fi"], correta: 0, explica: "Seu agente negociando com o agente da empresa, com registro do acordo." },
-        { pergunta: "Na pilha de protocolos, o Poppy responde a qual pergunta?", opcoes: ["Quanto custa o frete?", "Quem é o agente e o que ele pode fazer?", "Qual o tamanho do produto?", "Quando chega?"], correta: 1, explica: "Identidade e permissão primeiro; compra, pagamento e negociação vêm nas outras camadas." }
+        { pergunta: "Para que serve o AP2?", opcoes: ["Para achar produtos mais baratos", "Para provar, com mandatos assinados, que você autorizou aquela compra e aquele pagamento", "Para entregar pacotes", "Para traduzir páginas"], correta: 1, explica: "Autorização que dá para verificar é o que separa um agente confiável de um agente solto." },
+        { pergunta: "Um mandato bem feito guarda...", opcoes: ["Sua senha do banco", "O que você aprovou, com item, limite de valor e condições", "Seu histórico inteiro de compras", "Nada, é só um nome bonito"], correta: 1, explica: "Mandato é autorização específica e assinada. Carta branca é outra coisa, e bem mais perigosa." },
+        { pergunta: "O A2A organiza...", opcoes: ["A conversa entre agentes de lados diferentes, como o seu e o da loja", "O visual da loja", "O cálculo do frete", "A senha do Wi-Fi"], correta: 0, explica: "Negociação entre agentes, com o acordo registrado para os dois lados." },
+        { pergunta: "Na pilha de protocolos, qual pergunta o Poppy responde?", opcoes: ["Quanto custa o frete?", "Quem é esse agente e o que ele pode fazer?", "Qual o tamanho do produto?", "Quando o pedido chega?"], correta: 1, explica: "Identidade e permissão vêm primeiro. Compra, pagamento e negociação moram nas outras camadas." }
       ]
     },
     {
       id: "missao", numero: 6, icone: "MIS", cor: "#1e1e5a",
-      titulo: "Missão Final: Projete Seu Agente",
-      promessa: "Junte tudo num desenho prático — e conquiste seu certificado.",
+      titulo: "Missão final: desenhe o seu",
+      promessa: "Hora de juntar tudo num plano que caiba na sua rotina. Depois, o certificado.",
       badge: { nome: "Arquiteto da Própria Vida", icone: "CARIMBO" },
       licoes: [
         {
-          titulo: "Comece por uma dor, não pela tecnologia",
-          analogia: "Ninguém contrata um mordomo para “usar mordomo”. Contrata porque a agenda, as compras ou as viagens estavam comendo a semana. Agente bom nasce de uma dor concreta.",
-          texto: "Escolha uma tarefa recorrente e chata: monitorar preços, organizar reembolsos, preparar reuniões, acompanhar entregas. Defina o resultado ideal, o limite de autonomia e o ponto de aprovação. Só depois escolha as ferramentas e protocolos que sustentam esse desenho.",
-          exemplo: "Dor: perder promoções de pontos. Desenho: monitoramento semanal, conferência ao vivo, alerta só com oportunidade real e prazo.",
-          prompt: "Me ajude a transformar uma tarefa chata e recorrente minha num trabalho seu, com limites claros."
+          titulo: "Comece por um incômodo real",
+          analogia: "Ninguém contrata ajuda só para dizer que tem ajuda. Contrata porque alguma parte da semana está pesando. Com agente é igual.",
+          texto: "Escolha uma tarefa que se repete e te cansa: acompanhar preço de passagem, organizar reembolso, preparar reunião, rastrear entrega. Descreva como seria o resultado bom, até onde o agente pode ir sozinho e em que ponto ele te chama. Ferramenta e protocolo vêm depois, para sustentar esse desenho. Inverter a ordem costuma gerar um agente impressionante que não resolve nada seu.",
+          exemplo: "Incômodo: perder promoção de pontos por falta de tempo de olhar. Desenho: checagem toda semana, preço conferido na fonte e alerta só quando houver oportunidade de verdade, com prazo.",
+          prompt: "Me ajude a transformar uma tarefa chata e repetida minha num trabalho seu, com limites claros."
         },
         {
-          titulo: "O checklist do agente confiável",
-          analogia: "Antes de entregar a chave de casa, você confere: quem entra, quando, para quê, e como você fica sabendo. Com agente é igual, só que a chave é digital.",
-          texto: "Confira: identidade clara do agente, escopos mínimos, aprovação no consequente, segredos em cofre (nunca no chat), registro do que foi feito, forma fácil de revogar e um jeito de corrigir a memória quando ela errar. Se um item falta, o desenho ainda não está pronto para autonomia.",
-          exemplo: "Comprar: escopo por categoria e valor, aprovação acima do teto, mandato registrado, revogação em um toque.",
-          prompt: "Revise comigo os limites, aprovações e revogações do que você faz por mim."
+          titulo: "Antes de entregar a chave",
+          analogia: "Antes de entregar a chave de casa para alguém, você combina quem entra, quando, para fazer o quê e como você fica sabendo. A chave digital pede o mesmo cuidado.",
+          texto: "Vale conferir alguns pontos antes de liberar autonomia. O agente se identifica com clareza quando age por você. As permissões são as menores possíveis para a tarefa. O que é consequente passa pela sua aprovação. Senha e chave ficam em cofre, nunca soltas na conversa. Existe registro do que foi feito, um jeito simples de revogar o acesso e um jeito de corrigir a memória quando ela errar. Faltando um desses itens, melhor segurar a autonomia mais um pouco.",
+          exemplo: "Para compras: permissão por categoria e valor, aprovação acima do teto, autorização registrada e revogação em poucos toques.",
+          prompt: "Revise comigo os limites, as aprovações e as revogações de tudo o que você faz por mim."
         },
         {
-          titulo: "Você é o produto final da trilha",
-          analogia: "Protocolos são encanamento. O que muda sua vida é o hábito novo: delegar com clareza, aprovar com critério e deixar o agente carregar o peso repetitivo.",
-          texto: "Você agora sabe distinguir chatbot de agente, MCP de Poppy, compra de autorização. O próximo passo é prática: delegue uma tarefa real esta semana, observe o resultado, ajuste os limites e repita. É assim que confiança se constrói — em ciclos curtos, não em promessas.",
-          exemplo: "Esta semana: uma delegação pequena, um limite claro, uma aprovação consciente. Semana que vem, um pouco mais de autonomia.",
-          prompt: "Qual é a primeira tarefa real que você pode tirar da minha lista hoje?"
+          titulo: "O hábito vale mais que o protocolo",
+          analogia: "Protocolo é encanamento: importante, mas ninguém admira o encanamento. O que muda o dia a dia é o hábito de delegar bem.",
+          texto: "Você já sabe separar chatbot de agente e compra de autorização. O passo seguinte é prática. Delegue uma tarefa de verdade nesta semana, veja o resultado, ajuste os limites e repita. Confiança em agente se constrói assim, em ciclos curtos com evidência, e não numa promessa grande feita no primeiro dia.",
+          exemplo: "Nesta semana, uma delegação pequena com limite claro. Na próxima, se correu bem, um pouco mais de autonomia.",
+          prompt: "Qual é a primeira tarefa de verdade que você pode tirar da minha lista hoje?"
         }
       ],
       quiz: [
-        { pergunta: "Um bom projeto de agente começa por…", opcoes: ["A tecnologia mais nova", "Uma dor concreta e recorrente, com resultado e limites claros", "Comprar hardware", "Um logo"], correta: 1, explica: "Dor primeiro, desenho depois, protocolo por último." },
-        { pergunta: "Segredos como senhas e chaves devem ficar…", opcoes: ["No chat, para facilitar", "Num cofre seguro, nunca expostos na conversa", "Num arquivo público", "Na memória do agente"], correta: 1, explica: "Cofre seguro e entrada protegida. No chat, nem a sua, nem a de ninguém." },
-        { pergunta: "Confiança num agente se constrói…", opcoes: ["Com uma promessa grande", "Em ciclos curtos: delegar, observar, ajustar limites e repetir", "Ignorando erros", "Dando acesso total no primeiro dia"], correta: 1, explica: "Autonomia cresce com evidência, não com entusiasmo." },
-        { pergunta: "Qual frase resume a pilha que você aprendeu?", opcoes: ["Um protocolo resolve tudo", "MCP conecta, Poppy apresenta, UCP/ACP compra, AP2 autoriza, A2A negocia", "Agente não precisa de limite", "Chatbot e agente são iguais"], correta: 1, explica: "Cada camada responde a uma pergunta. Juntas, elas fazem o comércio agêntico funcionar." }
+        { pergunta: "Um bom projeto de agente começa por...", opcoes: ["A tecnologia mais recente", "Um incômodo concreto e repetido, com resultado esperado e limites claros", "Comprar equipamento novo", "Criar um nome e um logo"], correta: 1, explica: "Primeiro o problema, depois o desenho, por último a escolha de ferramenta e protocolo." },
+        { pergunta: "Senha e chave de acesso devem ficar...", opcoes: ["Na conversa, para facilitar", "Num cofre seguro, fora da conversa", "Num arquivo que qualquer um abre", "Na memória do agente, em texto puro"], correta: 1, explica: "Cofre com entrada protegida. Na conversa, nem a sua senha nem a de ninguém." },
+        { pergunta: "Confiança num agente cresce...", opcoes: ["Com uma promessa bem feita", "Em ciclos curtos: delegar, observar o resultado, ajustar os limites e repetir", "Ignorando os erros", "Liberando acesso total logo no primeiro dia"], correta: 1, explica: "Autonomia se amplia com evidência. Entusiasmo não é evidência." },
+        { pergunta: "Qual frase resume o que você aprendeu?", opcoes: ["Um protocolo resolve tudo", "MCP conecta, Poppy apresenta, UCP e ACP compram, AP2 autoriza, A2A negocia", "Agente bom não precisa de limite", "Chatbot e agente são a mesma coisa"], correta: 1, explica: "Cada camada responde a uma pergunta. Juntas, elas fazem a compra por agente funcionar." }
       ]
     }
   ]
