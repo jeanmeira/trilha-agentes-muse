@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trilha Agêntica: agentes pessoais com Muse, MCP e Poppy</title>
-<meta name="description" content="Aprenda agentes pessoais com Muse e os protocolos do comércio agêntico: MCP, Poppy, UCP, ACP, AP2 e A2A. 6 estações, 18 lições, 24 perguntas, certificado ao final.">
+<meta name="description" content="Comércio agêntico para tech leads e staff engineers: MCP, Poppy, UCP, ACP, AP2 e A2A, com diagramas, cenários e certificado.">
 <meta name="theme-color" content="#e6007e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,21 +31,29 @@
   <section class="tela" id="tela-inicio" aria-label="Início">
     <div class="inicio-grade">
       <div class="inicio-texto">
-        <p class="kicker">6 estações · 18 lições · 24 perguntas</p>
-        <h1>Seu agente pessoal trabalha por você. <em>Entenda como.</em></h1>
-        <p class="sub">Você vai passar por Muse, MCP, Poppy, UCP, ACP, AP2 e A2A, uma estação de cada vez. Cada lição traz uma analogia, um caso prático e um prompt para testar.</p>
+        <p class="kicker">Para tech leads e staff engineers · 6 estações · 24 lições</p>
+        <h1>Comércio agêntico, <em>sem hype.</em></h1>
+        <p class="sub">Agentes pessoais como o Muse popularizaram a delegação de tarefas. Agora a pergunta é como sua empresa recebe esses agentes para vender, com identidade, permissão e prova de autorização. É isso que a trilha destrincha, camada por camada.</p>
         <button class="btn btn-primario btn-grande" id="btn-continuar">Começar a trilha</button>
         <div class="painel">
           <div class="painel-topo">
             <span class="nivel-chip" id="nivel-icone">I</span>
             <div>
               <strong id="nivel-nome">Curioso</strong>
-              <small id="nivel-detalhe">0 de 1380 XP · 0 de 6 estações</small>
+              <small id="nivel-detalhe">0 de 1500 XP · 0 de 6 estações</small>
             </div>
           </div>
           <div class="trilho" aria-hidden="true"><span id="barra-xp"></span></div>
           <div class="badges" id="badges" aria-label="Carimbos conquistados"></div>
         </div>
+        <aside class="convite">
+          <p><strong>Confira o Muse, um agente pessoal de IA.</strong> Resgate meu código nas Configurações dentro de 48 horas após entrar e ganharemos 1 bilhão de tokens do Muse.</p>
+          <div class="convite-acoes">
+            <code id="codigo-convite">NWVY1V</code>
+            <button class="btn btn-fantasma" id="btn-copiar-codigo" type="button">Copiar código</button>
+            <a class="btn btn-primario" href="https://muse.ai/join" target="_blank" rel="noopener">Entrar no Muse</a>
+          </div>
+        </aside>
       </div>
       <div class="caminho-caixa">
         <p class="caminho-titulo">Seu caminho</p>
@@ -58,6 +66,7 @@
   <section class="tela" id="tela-estacao" hidden aria-label="Estação">
     <div class="passo-topo">
       <button class="btn-icone" id="btn-sair" aria-label="Voltar ao caminho">✕</button>
+      <button class="btn-indice" id="btn-indice" type="button">Índice</button>
       <div class="passo-barra" aria-hidden="true"><span id="passo-progresso"></span></div>
       <span class="passo-contador" id="passo-contador">1/8</span>
     </div>
@@ -100,7 +109,7 @@
       <dl class="regras">
         <div><dt>Progressão</dt><dd>6 estações em sequência. Concluir uma libera a seguinte.</dd></div>
         <div><dt>Quiz</dt><dd>São 4 perguntas por estação, com explicação logo depois de cada resposta. Precisa acertar 75% para passar e pode tentar de novo.</dd></div>
-        <div><dt>XP e níveis</dt><dd>O total é 1.380 XP, do nível Curioso ao Mestre Agêntico. Refazer um quiz só rende o XP que ainda faltava.</dd></div>
+        <div><dt>XP e níveis</dt><dd>O total é 1.500 XP. Refazer um quiz só rende o XP que ainda faltava.</dd></div>
         <div><dt>Offline</dt><dd>Não tem servidor nem cadastro. Seu progresso fica no navegador e dá para instalar como app.</dd></div>
       </dl>
       <h3 class="guia-sub">A pilha, estação por estação</h3>
@@ -116,6 +125,14 @@
     </div>
   </section>
 </main>
+
+
+<div class="veu" id="veu" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+    <button class="btn-icone folha-fechar" id="folha-fechar" aria-label="Fechar">✕</button>
+    <div id="folha-conteudo"></div>
+  </div>
+</div>
 
 <nav class="nav-inferior" aria-label="Navegação principal">
   <button data-ir="inicio" class="ativo"><span aria-hidden="true">●</span>Caminho</button>
