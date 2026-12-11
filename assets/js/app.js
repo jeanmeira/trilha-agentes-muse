@@ -209,7 +209,7 @@
       proximo.textContent = "Ver na prática";
     } else if (passo.tipo === "licao") {
       var l2 = m.licoes[passo.licao];
-      palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + (passo.licao + 1) + " de " + m.licoes.length + " · na prática</p>"
+      palco.innerHTML = '<div class="passo passo-pratica"><p class="selo">Lição ' + (passo.licao + 1) + " de " + m.licoes.length + " · na prática</p>"
         + "<h2>" + esc(l2.titulo) + "</h2>"
         + diagrama(l2.visual)
         + '<div class="cartao-texto"><p class="exemplo">' + esc(l2.exemplo) + "</p></div>"
