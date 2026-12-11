@@ -19,22 +19,22 @@ window.TRILHA = {
         {
           titulo: "Responder é só o começo",
           analogia: "Um balcão de informações responde sua pergunta e você sai de lá com o trabalho todo nas costas. Um agente pessoal funciona mais como alguém da sua confiança a quem você entrega um assunto: ele sabe do que você gosta, tem acesso ao que você liberou e só volta quando tem resultado ou quando precisa do seu ok.",
-          texto: "O Muse, agente pessoal da Meta, tem computador e navegador próprios, guarda memória entre conversas e consegue trabalhar enquanto você faz outra coisa. Na prática, isso muda o tipo de pedido. Em vez de pedir um roteiro de viagem, você pode pedir para ele acompanhar preços toda semana, conferir o valor real de um resgate com pontos antes de qualquer transferência e só te chamar quando aparecer algo que caiba no orçamento.",
-          exemplo: "Você diz: me avise quando der para usar meus pontos numa viagem para a Europa sem desperdiçar. Ele agenda a checagem, pesquisa, confere o preço na fonte e, se achar algo, te manda valores, datas e o prazo da promoção.",
+          texto: "O Muse, agente pessoal da Meta, tem computador e navegador próprios, guarda memória entre conversas e consegue trabalhar enquanto você faz outra coisa. Na prática, isso muda o tipo de pedido. Em vez de pedir uma lista de opções, você pode pedir para ele acompanhar o preço de algo que você quer comprar, conferir o valor final na fonte e só te chamar quando aparecer uma oferta que caiba no seu orçamento.",
+          exemplo: "Você diz: me avise quando aquele produto que eu quero entrar numa promoção de verdade. Ele agenda a checagem, pesquisa, confere o preço na fonte e, se achar algo, te manda o valor final e até quando a oferta vale.",
           prompt: "Cuide de um assunto meu por alguns dias e só me chame quando tiver algo concreto para eu decidir."
         },
         {
           titulo: "Memória que presta",
           analogia: "Conversar com alguém sem memória é repetir a mesma apresentação toda vez. Com memória, a conversa continua de onde parou.",
-          texto: "Memória útil não é guardar tudo o que foi dito. É guardar o que afeta a próxima decisão: seu saldo de pontos, as datas em que você pode viajar, uma preferência que você já declarou, um erro que já foi corrigido. E quando um fato muda, o registro muda junto. Agente que repete um erro antigo depois de corrigido não tem memória, tem teimosia.",
-          exemplo: "Você avisa uma vez que não tem certo clube de pontos. Daí em diante, as contas de bônus já saem com o percentual certo, sem você precisar lembrar ninguém.",
+          texto: "Memória útil não é guardar tudo o que foi dito. É guardar o que afeta a próxima decisão: um compromisso que você assumiu, uma preferência que você já declarou, uma restrição importante, um erro que já foi corrigido. E quando um fato muda, o registro muda junto. Agente que repete um erro antigo depois de corrigido não tem memória, tem teimosia.",
+          exemplo: "Você avisa uma vez que prefere voos pela manhã e que evita escala longa. Daí em diante, as opções já vêm filtradas por isso, sem você precisar repetir.",
           prompt: "Me mostre o que você guardou sobre mim e sobre o que estamos fazendo. Quero corrigir o que estiver errado."
         },
         {
           titulo: "Até onde ele pode ir sozinho",
           analogia: "Entregar autonomia a um agente lembra entregar o cartão a um assistente. Você combina o limite, o tipo de compra e em que situação ele liga antes de passar no caixa.",
-          texto: "Um arranjo que funciona separa o trabalho em três faixas. Pesquisar, comparar e preparar rascunho ele faz sozinho, porque dá para desfazer. Comprar, enviar mensagem em seu nome e transferir pontos só depois do seu sim. E tem o que não entra em negociação, como expor uma senha ou passar por cima de um limite que você definiu.",
-          exemplo: "Comparar voos entre três programas de pontos: ele faz e te mostra a conta. Transferir 230 mil pontos para aproveitar um bônus que vence amanhã: ele mostra a conta primeiro e espera você aprovar.",
+          texto: "Um arranjo que funciona separa o trabalho em três faixas. Pesquisar, comparar e preparar rascunho ele faz sozinho, porque dá para desfazer. Comprar, enviar mensagem em seu nome e movimentar dinheiro só depois do seu sim. E tem o que não entra em negociação, como expor uma senha ou passar por cima de um limite que você definiu.",
+          exemplo: "Comparar preços em várias lojas: ele faz e te mostra a conta. Fechar uma compra cara porque a promoção vence amanhã: ele mostra a conta primeiro e espera você aprovar.",
           prompt: "Antes de comprar, enviar ou transferir qualquer coisa em meu nome, me mostre o resumo e espere meu ok."
         }
       ],
@@ -42,7 +42,7 @@ window.TRILHA = {
         { pergunta: "O que separa um agente pessoal de um chatbot comum?", opcoes: ["Ele usa mais emojis", "Ele leva uma tarefa até o fim, com memória e ferramentas, respeitando os limites que você deu", "Ele responde mais rápido", "Nada, é só o nome"], correta: 1, explica: "Responder bem é a parte fácil. O trabalho do agente é planejar, executar em segundo plano e entregar o assunto resolvido." },
         { pergunta: "Para que serve a memória entre conversas?", opcoes: ["Para enfeitar a conversa", "Para você não precisar repetir contexto e para as próximas decisões já nascerem certas", "Para guardar suas senhas", "Para substituir o histórico do navegador"], correta: 1, explica: "Memória boa guarda o que muda a próxima decisão. Senha fica em cofre, longe da conversa." },
         { pergunta: "Num arranjo seguro, o que o agente pode fazer sem te perguntar?", opcoes: ["Comprar o que achar melhor", "Transferir seus pontos", "Pesquisar, comparar preços e preparar rascunhos", "Nada, ele pergunta tudo"], correta: 2, explica: "O que dá para desfazer, ele faz. O que mexe com dinheiro ou com seu nome espera sua aprovação." },
-        { pergunta: "Apareceu um bônus de transferência que vence hoje, mas o agente ainda não conferiu quanto custa a passagem em pontos. Qual é a conduta certa?", opcoes: ["Transferir correndo para não perder o bônus", "Te avisar que achou uma oportunidade imperdível", "Conferir o preço real antes de te chamar, ou te chamar deixando claro o que ainda falta conferir", "Esperar a próxima promoção sem falar nada"], correta: 2, explica: "Bônus alto com passagem caríssima continua sendo mau negócio. Sem preço conferido, não existe oportunidade para anunciar." }
+        { pergunta: "Apareceu uma promoção que vence hoje, mas o agente ainda não conferiu o preço final com frete e taxas. Qual é a conduta certa?", opcoes: ["Comprar correndo para não perder a promoção", "Te avisar que achou uma oportunidade imperdível", "Conferir o preço final antes de te chamar, ou te chamar deixando claro o que ainda falta conferir", "Esperar a próxima promoção sem falar nada"], correta: 2, explica: "Desconto grande sobre preço inflado continua sendo mau negócio. Sem preço final conferido, não existe oportunidade para anunciar." }
       ]
     },
     {
@@ -90,7 +90,7 @@ window.TRILHA = {
           titulo: "Quem está falando em seu nome?",
           analogia: "Quando alguém chega a uma empresa dizendo que representa você, a recepção quer saber quem é a pessoa, quem ela representa e o que ela pode resolver ali. Sem essas respostas, a empresa só tem duas saídas ruins: barrar todo mundo ou deixar qualquer um entrar.",
           texto: "O Poppy, sigla de Personal Agent Protocol, foi criado pela Sierra junto com a Meta e chegou à versão 1.0 em novembro de 2026. Ele organiza essa apresentação. O agente se identifica de forma verificável, declara os limites que você deu e a empresa responde com as regras dela. O Muse procura suporte a Poppy logo que visita um site, e a Shopify já ligou o protocolo para as lojas da plataforma.",
-          exemplo: "Seu agente chega a uma companhia aérea e se apresenta mais ou menos assim: trabalho para o Jean, posso consultar a reserva dele e procurar upgrade, mas pagamento só com a aprovação dele.",
+          exemplo: "Seu agente chega a uma companhia aérea e se apresenta mais ou menos assim: represento uma passageira, posso consultar a reserva dela e procurar upgrade, mas pagamento só com a aprovação dela.",
           prompt: "Quando você entra num site em meu nome, como se identifica? E o que pode fazer sem me perguntar?"
         },
         {
@@ -125,7 +125,7 @@ window.TRILHA = {
           titulo: "Um comprador com briefing",
           analogia: "Comprar por agente lembra mandar um comprador profissional com sua lista na mão. Ele sabe seu tamanho, seu teto de preço e suas manias. Não passeia pela loja. Volta com as opções comparadas e espera você escolher.",
           texto: "Comércio agêntico é isso levado para a internet inteira. O agente procura, compara, monta o carrinho, fecha a compra e acompanha a entrega, sempre dentro dos limites que você definiu. Para funcionar em milhares de lojas sem virar bagunça, agente e comerciante precisam falar a mesma língua. É aí que entram os protocolos desta estação.",
-          exemplo: "Você pede um tênis de corrida tamanho 42, até 600 reais, de preferência com troca grátis. Ele compara o total com frete em várias lojas e te mostra a melhor opção antes de qualquer pagamento.",
+          exemplo: "Você pede um tênis de corrida do seu tamanho, até certo valor, de preferência com troca grátis. Ele compara o total com frete em várias lojas e te mostra a melhor opção antes de qualquer pagamento.",
           prompt: "Compare opções de um produto que eu quero, com preço total e prazo de entrega, e me mostre antes de comprar."
         },
         {
@@ -160,7 +160,7 @@ window.TRILHA = {
           titulo: "Ele disse que podia não é prova",
           analogia: "Se um assistente aparece com uma compra cara feita em seu nome, a loja e o banco vão querer saber quem autorizou, até quanto e para quê. A palavra dele não basta. Assinatura basta.",
           texto: "O Agent Payments Protocol, o AP2, foi apresentado pelo Google e depois doado à FIDO Alliance. Ele trabalha com mandatos, que são registros assinados digitalmente do que você aprovou. Um mandato cobre o fechamento da compra e outro cobre o pagamento. Com isso, a loja e a rede de pagamento conseguem verificar se o agente ficou dentro do combinado.",
-          exemplo: "Você autoriza um tênis de corrida até 600 reais, válido nesta semana. O mandato guarda exatamente isso. Se o agente tentar passar do valor, a compra não se sustenta.",
+          exemplo: "Você autoriza a compra de um tênis até certo valor, válida nesta semana. O mandato guarda exatamente isso. Se o agente tentar passar do valor, a compra não se sustenta.",
           prompt: "Para compras acima do valor que eu definir, peça minha aprovação e guarde o registro do que eu autorizei."
         },
         {
@@ -195,7 +195,7 @@ window.TRILHA = {
           titulo: "Comece por um incômodo real",
           analogia: "Ninguém contrata ajuda só para dizer que tem ajuda. Contrata porque alguma parte da semana está pesando. Com agente é igual.",
           texto: "Escolha uma tarefa que se repete e te cansa: acompanhar preço de passagem, organizar reembolso, preparar reunião, rastrear entrega. Descreva como seria o resultado bom, até onde o agente pode ir sozinho e em que ponto ele te chama. Ferramenta e protocolo vêm depois, para sustentar esse desenho. Inverter a ordem costuma gerar um agente impressionante que não resolve nada seu.",
-          exemplo: "Incômodo: perder promoção de pontos por falta de tempo de olhar. Desenho: checagem toda semana, preço conferido na fonte e alerta só quando houver oportunidade de verdade, com prazo.",
+          exemplo: "Incômodo: perder promoção por falta de tempo de olhar. Desenho: checagem toda semana, preço conferido na fonte e alerta só quando houver oferta de verdade, com prazo.",
           prompt: "Me ajude a transformar uma tarefa chata e repetida minha num trabalho seu, com limites claros."
         },
         {
