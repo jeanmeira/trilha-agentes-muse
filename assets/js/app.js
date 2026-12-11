@@ -131,6 +131,58 @@
     renderPasso();
   }
 
+  function diagrama(v) {
+    if (!v) return "";
+    var corpo = "";
+    if (v.tipo === "fluxo") {
+      corpo = '<div class="d-fluxo">' + v.itens.map(function (item, i) {
+        return (i ? '<span class="d-seta" aria-hidden="true">→</span>' : "") + '<span class="d-no">' + esc(item) + "</span>";
+      }).join("") + "</div>";
+    } else if (v.tipo === "camadas") {
+      corpo = '<div class="d-camadas">' + v.itens.map(function (item) {
+        return '<div class="d-camada">' + esc(item) + "</div>";
+      }).join("") + "</div>";
+    } else if (v.tipo === "tabela") {
+      corpo = '<div class="d-tabela">' + v.itens.map(function (item) {
+        var partes = item.split("|");
+        return '<div class="d-linha"><strong>' + esc(partes[0]) + "</strong><span>" + esc(partes[1] || "") + "</span><span>" + esc(partes[2] || "") + "</span></div>";
+      }).join("") + "</div>";
+    } else if (v.tipo === "comparativo") {
+      corpo = '<div class="d-comparativo">' + v.itens.map(function (item) {
+        var partes = item.split("|");
+        return '<div class="d-coluna"><strong>' + esc(partes[0]) + "</strong>"
+          + partes.slice(1).map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + "</div>";
+      }).join("") + "</div>";
+    } else if (v.tipo === "checklist") {
+      corpo = '<div class="d-checklist">' + v.itens.map(function (item) {
+        return '<div class="d-item"><span>' + esc(item) + "</span></div>";
+      }).join("") + "</div>";
+    }
+    return '<figure class="diagrama"><figcaption class="diagrama-titulo">' + esc(v.titulo) + "</figcaption>" + corpo + "</figure>";
+  }
+
+  function termosHtml(licao) {
+    if (!licao.termos || !licao.termos.length) return "";
+    return '<div class="termos"><span class="termos-rotulo">Termos</span>' + licao.termos.map(function (t) {
+      return '<button type="button" class="termo" data-termo="' + esc(t) + '">' + esc(t) + "</button>";
+    }).join("") + "</div>";
+  }
+  function ligarTermos(raiz) {
+    Array.prototype.forEach.call(raiz.querySelectorAll("[data-termo]"), function (b) {
+      b.addEventListener("click", function () {
+        var termo = b.getAttribute("data-termo");
+        abrirFolha("<h3 id=\"folha-titulo\">" + esc(termo) + "</h3><p>" + esc(window.TRILHA.glossario[termo] || "") + "</p>");
+      });
+    });
+  }
+  function abrirFolha(html) {
+    $("#folha-conteudo").innerHTML = html;
+    $("#veu").hidden = false;
+  }
+  function fecharFolha() { $("#veu").hidden = true; }
+  $("#folha-fechar").addEventListener("click", fecharFolha);
+  $("#veu").addEventListener("click", function (ev) { if (ev.target === this) fecharFolha(); });
+
   function renderPasso() {
     var m = modulos[sessao.modulo], passo = sessao.passos[sessao.passo];
     var palco = $("#palco"), fb = $("#feedback");
@@ -152,17 +204,20 @@
       var l = m.licoes[passo.licao];
       palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + (passo.licao + 1) + " de " + m.licoes.length + " · " + m.icone + "</p>"
         + "<h2>" + esc(l.titulo) + "</h2>"
-        + '<div class="cartao-texto"><p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + "</p></div></div>";
+        + '<div class="cartao-texto"><p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + "</p></div>"
+        + termosHtml(l) + "</div>";
       proximo.textContent = "Ver na prática";
     } else if (passo.tipo === "licao") {
       var l2 = m.licoes[passo.licao];
       palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + (passo.licao + 1) + " de " + m.licoes.length + " · na prática</p>"
         + "<h2>" + esc(l2.titulo) + "</h2>"
+        + diagrama(l2.visual)
         + '<div class="cartao-texto"><p class="exemplo">' + esc(l2.exemplo) + "</p></div>"
-        + '<div class="prompt"><code>“' + esc(l2.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l2.prompt) + '">Copiar prompt</button></div></div>';
+        + (l2.prompt ? '<div class="prompt"><code>“' + esc(l2.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l2.prompt) + '">Copiar prompt</button></div>' : "")
+        + termosHtml(l2) + "</div>";
       proximo.textContent = passo.licao < m.licoes.length - 1 ? "Próxima lição" : "Ir para o quiz";
       var copiar = palco.querySelector(".copiar");
-      copiar.addEventListener("click", function () {
+      if (copiar) copiar.addEventListener("click", function () {
         var txt = copiar.getAttribute("data-texto");
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. É só colar no Muse."); });
         else toast(txt);
@@ -190,6 +245,7 @@
     } else {
       renderResultado(m);
     }
+    ligarTermos(palco);
     palco.scrollTop = 0;
   }
 
@@ -274,6 +330,49 @@
     if (sessao.passo > 0) { sessao.passo--; sessao.conferida = false; renderPasso(); }
   });
   $("#btn-sair").addEventListener("click", function () { irPara("inicio", true); });
+  $("#btn-indice").addEventListener("click", function () {
+    var html = '<h3 id="folha-titulo">Índice da trilha</h3><p>Salte para qualquer lição das estações liberadas.</p>';
+    html += modulos.map(function (m, i) {
+      var aberto = desbloqueado(i);
+      return '<div class="indice-estacao"><strong>Estação ' + m.numero + " · " + esc(m.titulo) + "</strong>"
+        + '<div class="indice-licoes">' + m.licoes.map(function (l, j) {
+            return '<button type="button" data-salto="' + i + ":" + j + '"' + (aberto ? "" : " disabled") + ">"
+              + (j + 1) + ". " + esc(l.titulo) + "</button>";
+          }).join("") + "</div></div>";
+    }).join("");
+    abrirFolha(html);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-salto]"), function (b) {
+      b.addEventListener("click", function () {
+        var partes = b.getAttribute("data-salto").split(":");
+        var mi = Number(partes[0]), lj = Number(partes[1]);
+        fecharFolha();
+        if (!sessao || sessao.modulo !== mi) abrirEstacao(mi);
+        sessao.passo = 1 + lj * 2;
+        sessao.conferida = false;
+        irPara("estacao");
+        renderPasso();
+      });
+    });
+  });
+
+  /* deslizar para navegar entre passos */
+  var toqueX = null;
+  document.addEventListener("touchstart", function (ev) { toqueX = ev.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (ev) {
+    if (toqueX == null || telaAtual !== "estacao" || !$("#veu").hidden) return;
+    var dx = ev.changedTouches[0].clientX - toqueX;
+    toqueX = null;
+    if (Math.abs(dx) < 70) return;
+    if (dx < 0) $("#btn-proximo").click(); else $("#btn-voltar").click();
+  }, { passive: true });
+
+  /* código de convite */
+  var btnCodigo = $("#btn-copiar-codigo");
+  if (btnCodigo) btnCodigo.addEventListener("click", function () {
+    var codigo = $("#codigo-convite").textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(codigo).then(function () { toast("Código " + codigo + " copiado."); });
+    else toast(codigo);
+  });
   document.addEventListener("keydown", function (ev) {
     if (telaAtual !== "estacao") return;
     if (ev.key === "Enter" || ev.key === "ArrowRight") { ev.preventDefault(); $("#btn-proximo").click(); }
@@ -333,11 +432,16 @@
     x.fillStyle = "#1e1e5a"; x.textAlign = "left";
     x.font = "600 26px " + MONO;
     x.fillText("CANHOTO", canhotoX + 52, 300);
-    x.font = "900 76px " + FONTE;
+    x.font = "900 58px " + FONTE;
     x.fillText(estado.xp + " XP", canhotoX + 52, 396);
     x.font = "600 27px " + MONO; x.fillStyle = "#5a5a78";
     x.fillText("NÍVEL " + nivelAtual().icone, canhotoX + 52, 480);
-    x.font = "900 42px " + FONTE; x.fillStyle = "#1e1e5a";
+    x.fillStyle = "#1e1e5a";
+    var tamNivel = 42;
+    x.font = "900 " + tamNivel + "px " + FONTE;
+    while (x.measureText(nivelAtual().nome).width > W - canhotoX - 110 && tamNivel > 24) {
+      tamNivel -= 3; x.font = "900 " + tamNivel + "px " + FONTE;
+    }
     x.fillText(nivelAtual().nome, canhotoX + 52, 536);
     x.font = "600 26px " + MONO; x.fillStyle = "#5a5a78";
     x.fillText("6 / 6 ESTAÇÕES", canhotoX + 52, 640);
@@ -369,7 +473,7 @@
     x.fillText("pessoais com Muse e os protocolos MCP, Poppy,", 96, 722);
     x.fillText("UCP, ACP, AP2 e A2A do comércio agêntico.", 96, 776);
     var cores = ["#e6007e", "#0a9d58", "#f29900", "#2d2d7a", "#7b2ff7", "#1e1e5a"];
-    var codigos = ["DES", "MCP", "POP", "COM", "CON", "MIS"];
+    var codigos = ["Início", "MCP", "Poppy", "Compra", "Confiança", "Projeto"];
     x.strokeStyle = "#ffe3f1"; x.lineWidth = 16; x.lineCap = "round";
     x.beginPath(); x.moveTo(116, 900); x.lineTo(canhotoX - 130, 900); x.stroke();
     for (var i = 0; i < 6; i++) {
@@ -378,7 +482,7 @@
       x.fillStyle = cores[i]; x.fill();
       x.lineWidth = 7; x.strokeStyle = "#ffffff"; x.stroke();
       x.fillStyle = "#1e1e5a"; x.textAlign = "center";
-      x.font = "600 26px " + MONO;
+      x.font = "600 23px " + MONO;
       x.fillText(codigos[i], px, 972);
     }
     x.textAlign = "left"; x.fillStyle = "#5a5a78";
