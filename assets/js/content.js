@@ -11,7 +11,7 @@ window.TRILHA = {
   ],
   modulos: [
     {
-      id: "despertar", numero: 1, icone: "DES", cor: "#e2001a",
+      id: "despertar", numero: 1, icone: "DES", cor: "#e6007e",
       titulo: "O Despertar do Agente Pessoal",
       promessa: "Entenda por que um agente pessoal não é só um chatbot com outro nome.",
       badge: { nome: "Primeiro Contato", icone: "CARIMBO" },
@@ -46,7 +46,7 @@ window.TRILHA = {
       ]
     },
     {
-      id: "mcp", numero: 2, icone: "MCP", cor: "#007a3d",
+      id: "mcp", numero: 2, icone: "MCP", cor: "#0a9d58",
       titulo: "MCP: a Tomada Universal",
       promessa: "Como um agente ganha mãos: ferramentas, dados e contexto com um padrão só.",
       badge: { nome: "Eletricista de Agentes", icone: "CARIMBO" },
@@ -81,7 +81,7 @@ window.TRILHA = {
       ]
     },
     {
-      id: "poppy", numero: 3, icone: "POP", cor: "#e67e00",
+      id: "poppy", numero: 3, icone: "POP", cor: "#f29900",
       titulo: "Poppy: o Crachá e a Procuração",
       promessa: "Como seu agente se apresenta a uma empresa, prova quem representa e respeita seus limites.",
       badge: { nome: "Diplomata Agêntico", icone: "CARIMBO" },
@@ -116,7 +116,7 @@ window.TRILHA = {
       ]
     },
     {
-      id: "comercio", numero: 4, icone: "COM", cor: "#005ca9",
+      id: "comercio", numero: 4, icone: "COM", cor: "#2d2d7a",
       titulo: "Comércio Agêntico na Prática",
       promessa: "UCP, ACP e a jornada completa: descobrir, montar o carrinho e fechar a compra.",
       badge: { nome: "Comprador Profissional", icone: "CARIMBO" },
@@ -151,7 +151,7 @@ window.TRILHA = {
       ]
     },
     {
-      id: "confianca", numero: 5, icone: "CON", cor: "#6c3483",
+      id: "confianca", numero: 5, icone: "CON", cor: "#7b2ff7",
       titulo: "Confiança, Mandatos e Agentes Conversando",
       promessa: "AP2 e A2A: como provar que você autorizou e como agentes negociam entre si.",
       badge: { nome: "Guardião da Confiança", icone: "CARIMBO" },
@@ -186,7 +186,7 @@ window.TRILHA = {
       ]
     },
     {
-      id: "missao", numero: 6, icone: "MIS", cor: "#141414",
+      id: "missao", numero: 6, icone: "MIS", cor: "#1e1e5a",
       titulo: "Missão Final: Projete Seu Agente",
       promessa: "Junte tudo num desenho prático — e conquiste seu certificado.",
       badge: { nome: "Arquiteto da Própria Vida", icone: "CARIMBO" },
