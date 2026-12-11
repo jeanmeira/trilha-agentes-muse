@@ -1,4 +1,4 @@
-/* Trilha Agêntica — app de uma tela por vez.
+/* Trilha Agêntica: app de uma tela por vez.
    Caminho de estações, lições em passos, quiz uma pergunta por tela.
    Sem servidor: estado em localStorage, cache via service worker. */
 (function () {
@@ -164,7 +164,7 @@
       var copiar = palco.querySelector(".copiar");
       copiar.addEventListener("click", function () {
         var txt = copiar.getAttribute("data-texto");
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. Cole no Muse e teste."); });
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. É só colar no Muse."); });
         else toast(txt);
       });
     } else if (passo.tipo === "quiz") {
@@ -203,7 +203,7 @@
     var certo = valor === q.correta;
     fb.hidden = false;
     fb.className = "feedback " + (certo ? "ok" : "erro");
-    fb.innerHTML = "<strong>" + (certo ? "Isso mesmo." : "Quase — olha só:") + "</strong>" + esc(q.explica);
+    fb.innerHTML = "<strong>" + (certo ? "Isso aí." : "Não foi dessa vez.") + "</strong>" + esc(q.explica);
   }
 
   function renderResultado(m) {
@@ -234,10 +234,10 @@
       + '<p class="placar">' + acertos + "<small>/" + m.quiz.length + " no quiz</small></p>"
       + (passou
           ? '<span class="carimbo">' + esc(m.badge.nome) + "</span>"
-            + "<p>" + (ultima ? "Você percorreu a linha inteira. Seu certificado está liberado."
-                             : "Carimbo no passe. A próxima estação já está liberada no caminho.")
+            + "<p>" + (ultima ? "Você percorreu a linha inteira e o certificado está liberado."
+                             : "Carimbo no passe e próxima estação liberada no caminho.")
             + (sessao.xpGanho ? " Você ganhou " + sessao.xpGanho + " XP nesta estação." : "") + "</p>"
-          : "<p>Você precisa de " + necessario + " acertos para concluir. Volte às lições ou refaça o quiz — errar aqui é grátis.</p>")
+          : "<p>Você precisa de " + necessario + " acertos para concluir. Volte às lições ou refaça o quiz. Errar aqui não custa nada.</p>")
       + "</div>";
     proximo.textContent = passou
       ? (ultima ? "Emitir certificado" : "Próxima estação")
@@ -408,7 +408,7 @@
     estado = padrao(); salvar(); renderProgresso(); renderMapa();
     $("#cert-acoes").hidden = true;
     irPara("inicio", true);
-    toast("Progresso apagado. De volta à estação 1.");
+    toast("Progresso apagado. Voltamos para a estação 1.");
   });
 
   /* PWA: botão discreto, some se já instalado */
