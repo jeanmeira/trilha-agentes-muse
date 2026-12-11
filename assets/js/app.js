@@ -36,26 +36,27 @@
     var n = nivelAtual(), feitos = modulos.filter(function (m) { return estado.concluidos[m.id]; }).length;
     $("#nivel-icone").textContent = n.icone;
     $("#nivel-nome").textContent = n.nome;
-    $("#nivel-detalhe").textContent = estado.xp + " de " + xpMaximo() + " XP · " + feitos + " de " + modulos.length + " módulos concluídos";
+    $("#nivel-detalhe").textContent = estado.xp + " de " + xpMaximo() + " XP · " + feitos + " de " + modulos.length + " estações";
     $("#barra-xp").style.width = Math.min(100, Math.round(estado.xp / xpMaximo() * 100)) + "%";
     $("#badges").innerHTML = modulos.map(function (m) {
       var ganho = !!estado.concluidos[m.id];
-      return '<span class="badge' + (ganho ? " ganho" : "") + '">' + m.badge.icone + " " + esc(m.badge.nome) + (ganho ? "" : " · bloqueado") + "</span>";
+      return '<span class="badge' + (ganho ? " ganho" : "") + '">' + esc(m.badge.nome) + (ganho ? "" : " · a carimbar") + "</span>";
     }).join("");
-    $("#btn-continuar").textContent = feitos === 0 ? "Começar a trilha →" : (todosConcluidos() ? "Ver meu certificado 🏆" : "Continuar de onde parei →");
+    $("#btn-continuar").textContent = feitos === 0 ? "Embarcar na estação 1" : (todosConcluidos() ? "Ver meu certificado" : "Continuar de onde parei");
     $("#certificado").hidden = !todosConcluidos();
   }
 
   function renderMapa() {
     $("#mapa").innerHTML = modulos.map(function (m, i) {
       var feito = !!estado.concluidos[m.id], aberto = desbloqueado(i);
-      var estadoTxt = feito ? '<span class="estado ok">✓ Concluído · ' + m.badge.icone + " " + esc(m.badge.nome) + "</span>"
-        : aberto ? '<span class="estado aberto">▶ Disponível agora</span>'
-        : '<span class="estado travado">🔒 Conclua o módulo anterior</span>';
-      var melhor = estado.melhores[m.id] != null ? " · melhor quiz: " + estado.melhores[m.id] + "/" + m.quiz.length : "";
-      return '<button type="button" class="cartao" data-modulo="' + i + '" style="--cor:' + m.cor + '"' + (aberto ? "" : " disabled") + ">"
-        + '<span class="num">Módulo ' + m.numero + " de " + modulos.length + melhor + "</span>"
-        + '<span class="icone">' + m.icone + "</span><h3>" + esc(m.titulo) + "</h3><p>" + esc(m.promessa) + "</p>"
+      var estadoTxt = feito ? '<span class="estado ok">Concluída · ' + esc(m.badge.nome) + "</span>"
+        : aberto ? '<span class="estado aberto">Embarque liberado</span>'
+        : '<span class="estado travado">Aguardando estação anterior</span>';
+      var melhor = estado.melhores[m.id] != null ? " · melhor quiz " + estado.melhores[m.id] + "/" + m.quiz.length : "";
+      return '<button type="button" class="estacao-linha' + (feito ? " feita" : "") + '" data-modulo="' + i + '" style="--cor:' + m.cor + '"' + (aberto ? "" : " disabled") + ">"
+        + '<span class="ponto" aria-hidden="true"></span>'
+        + '<span><span class="cod">Estação ' + m.numero + " · " + m.icone + melhor + "</span>"
+        + "<h3>" + esc(m.titulo) + "</h3><p>" + esc(m.promessa) + "</p></span>"
         + estadoTxt + "</button>";
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("[data-modulo]"), function (b) {
@@ -68,28 +69,28 @@
     caixa.hidden = false;
     caixa.style.setProperty("--cor", m.cor);
     var licoes = m.licoes.map(function (l, j) {
-      return '<article class="licao"><h3>' + (j + 1) + ". " + esc(l.titulo) + "</h3>"
+      return '<article class="licao"><p class="margem"><b>' + (j + 1) + "</b>Lição " + (j + 1) + " de " + m.licoes.length + '</p><div><h3>' + esc(l.titulo) + "</h3>"
         + '<p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + "</p>"
         + '<p class="exemplo">' + esc(l.exemplo) + "</p>"
-        + '<div class="prompt"><code>“' + esc(l.prompt) + '”</code><button type="button" class="btn btn-secundario copiar" data-texto="' + esc(l.prompt) + '">Copiar prompt</button></div></article>';
+        + '<div class="prompt"><code>“' + esc(l.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l.prompt) + '">Copiar prompt</button></div></div></article>';
     }).join("");
     var quiz = m.quiz.map(function (q, qi) {
       var ops = q.opcoes.map(function (op, oi) {
-        return '<label class="opcao"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(op) + "</span></label>";
+        return '<label class="opcao"><input type="radio" name="q' + qi + '" value="' + oi + '"><span class="letra">' + "ABCD"[oi] + '</span><span>' + esc(op) + "</span></label>";
       }).join("");
       return '<fieldset class="pergunta" data-q="' + qi + '"><legend>' + (qi + 1) + ". " + esc(q.pergunta) + "</legend>" + ops
         + '<p class="explica" hidden></p></fieldset>';
     }).join("");
-    caixa.innerHTML = '<p class="selo">Módulo ' + m.numero + " · " + m.icone + " " + esc(m.badge.nome) + "</p>"
+    caixa.innerHTML = '<p class="selo">Estação ' + m.numero + " · " + m.icone + " · carimbo: " + esc(m.badge.nome) + "</p>"
       + "<h2>" + esc(m.titulo) + "</h2><p class=\"secao-sub\">" + esc(m.promessa) + "</p>"
       + licoes
-      + '<form class="quiz" id="form-quiz"><h3>🎯 Quiz do módulo</h3><p class="secao-sub">Responda as ' + m.quiz.length + " perguntas. Você precisa de pelo menos 75% para concluir o módulo e desbloquear o próximo.</p>"
-      + quiz + '<button class="btn btn-primario" type="submit">Corrigir quiz</button><p class="resultado" id="resultado" aria-live="polite"></p></form>';
+      + '<form class="quiz" id="form-quiz"><h3>Quiz da estação</h3><p class="secao-sub">Responda as ' + m.quiz.length + " perguntas. Você precisa de pelo menos 75% para concluir o módulo e desbloquear o próximo.</p>"
+      + quiz + '<button class="btn btn-solido" type="submit">Corrigir quiz</button><p class="resultado" id="resultado" aria-live="polite"></p></form>';
     caixa.scrollIntoView({ behavior: "smooth", block: "start" });
     Array.prototype.forEach.call(caixa.querySelectorAll(".copiar"), function (b) {
       b.addEventListener("click", function () {
         var txt = b.getAttribute("data-texto");
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. Cole no Muse e teste! ✦"); });
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. Cole no Muse e teste."); });
         else toast(txt);
       });
     });
@@ -127,11 +128,11 @@
       estado.concluidos[m.id] = true;
       estado.xp += XP_MODULO;
       confetes();
-      toast(m.badge.icone + " Conquista desbloqueada: " + m.badge.nome + "!");
+      toast("Carimbo no passe: " + m.badge.nome + ".");
     }
     salvar(); renderProgresso(); renderMapa();
     $("#resultado").textContent = passou
-      ? "🎉 " + acertos + " de " + m.quiz.length + " — módulo concluído! " + (i + 1 < modulos.length ? "O próximo já está desbloqueado no mapa." : "Você completou a trilha. Seu certificado está logo abaixo!")
+      ? acertos + " de " + m.quiz.length + " — estação concluída. " + (i + 1 < modulos.length ? "A próxima estação já está liberada no quadro." : "Você completou a trilha. Seu certificado está logo abaixo!")
       : "Você fez " + acertos + " de " + m.quiz.length + ". Precisa de " + necessario + " para concluir. Releia as explicações e tente de novo — errar aqui é grátis.";
     if (passou && todosConcluidos()) setTimeout(function () { $("#certificado").scrollIntoView({ behavior: "smooth" }); }, 900);
   }
@@ -141,7 +142,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var c = $("#confetes"), ctx = c.getContext("2d");
     c.width = innerWidth; c.height = innerHeight;
-    var cores = ["#7c5cff", "#ff5c8a", "#00c2a8", "#ffb020", "#ffffff"], pecas = [];
+    var cores = ["#e2001a", "#007a3d", "#e67e00", "#005ca9", "#141414"], pecas = [];
     for (var k = 0; k < 140; k++) pecas.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, vy: 2.4 + Math.random() * 3.4, vx: -1.6 + Math.random() * 3.2, r: Math.random() * Math.PI, vr: -.12 + Math.random() * .24, cor: cores[k % cores.length] });
     var inicio = performance.now();
     (function quadro(agora) {
@@ -161,35 +162,80 @@
     return "TA-" + h.toString(36).toUpperCase().padStart(7, "0");
   }
   function gerarCertificado(nome) {
+    /* Bilhete-certificado: papel, faixa vermelha, canhoto picotado, série em mono. */
     var c = $("#cert-canvas"), x = c.getContext("2d"), W = c.width, H = c.height;
-    var g = x.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#140b26"); g.addColorStop(.55, "#24104d"); g.addColorStop(1, "#3a0f2e");
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 3; x.strokeRect(46, 46, W - 92, H - 92);
-    var faixa = x.createLinearGradient(0, 0, W, 0);
-    faixa.addColorStop(0, "#00c2a8"); faixa.addColorStop(.5, "#7c5cff"); faixa.addColorStop(1, "#ff5c8a");
-    x.fillStyle = faixa; x.fillRect(46, 46, W - 92, 14);
-    x.textAlign = "center"; x.fillStyle = "#b9aede";
-    x.font = "700 34px system-ui, sans-serif";
-    x.fillText("✦  T R I L H A   A G Ê N T I C A  ✦", W / 2, 190);
-    x.fillStyle = "#ffffff"; x.font = "800 92px system-ui, sans-serif";
-    x.fillText("Certificado de Conclusão", W / 2, 310);
-    x.fillStyle = "#b9aede"; x.font = "400 38px system-ui, sans-serif";
-    x.fillText("Certificamos que", W / 2, 420);
-    x.fillStyle = "#ffffff"; x.font = "800 84px system-ui, sans-serif";
-    var tamanho = 84;
-    while (x.measureText(nome).width > W - 260 && tamanho > 40) { tamanho -= 6; x.font = "800 " + tamanho + "px system-ui, sans-serif"; }
-    x.fillText(nome, W / 2, 540);
-    x.fillStyle = "#e7e1ff"; x.font = "400 37px system-ui, sans-serif";
-    x.fillText("concluiu a trilha de agentes pessoais com Muse e os protocolos", W / 2, 640);
-    x.fillText("MCP, Poppy, UCP, ACP, AP2 e A2A do comércio agêntico.", W / 2, 694);
+    var FONTE = '"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif';
+    var MONO = '"IBM Plex Mono",ui-monospace,Menlo,monospace';
+    x.fillStyle = "#f4f4f1"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#e2001a"; x.fillRect(0, 0, W, 92);
+    x.fillStyle = "#ffffff"; x.textAlign = "left";
+    x.font = "900 44px " + FONTE;
+    x.fillText("TRILHA AGÊNTICA", 72, 62);
+    x.textAlign = "right"; x.font = "600 30px " + MONO;
+    x.fillText("LINHA CLAUDE · PASSE COMPLETO", W - 72, 60);
+    /* canhoto */
+    var canhotoX = W - 330;
+    x.strokeStyle = "#141414"; x.lineWidth = 3;
+    x.setLineDash([10, 12]);
+    x.beginPath(); x.moveTo(canhotoX, 130); x.lineTo(canhotoX, H - 60); x.stroke();
+    x.setLineDash([]);
+    x.fillStyle = "#141414"; x.textAlign = "left";
+    x.font = "600 26px " + MONO;
+    x.fillText("CANHOTO", canhotoX + 44, 210);
+    x.font = "900 64px " + FONTE;
+    x.fillText(estado.xp + " XP", canhotoX + 44, 300);
+    x.font = "600 27px " + MONO;
+    x.fillText("NÍVEL " + nivelAtual().icone, canhotoX + 44, 380);
+    x.font = "800 38px " + FONTE;
+    x.fillText(nivelAtual().nome, canhotoX + 44, 432);
+    x.font = "600 25px " + MONO;
+    x.fillText("6 / 6 ESTAÇÕES", canhotoX + 44, 540);
+    x.fillText("24 PERGUNTAS", canhotoX + 44, 592);
+    x.fillText(codigoVerificacao(nome), canhotoX + 44, 700);
+    /* carimbo */
+    x.save();
+    x.translate(canhotoX + 150, 880); x.rotate(-0.14);
+    x.strokeStyle = "#007a3d"; x.lineWidth = 5; x.strokeRect(-128, -52, 256, 104);
+    x.fillStyle = "#007a3d"; x.textAlign = "center";
+    x.font = "600 30px " + MONO; x.fillText("CONCLUÍDO", 0, -6);
+    x.font = "600 24px " + MONO; x.fillText("FIM DA LINHA", 0, 32);
+    x.restore();
+    /* corpo */
+    x.textAlign = "left"; x.fillStyle = "#141414";
+    x.font = "600 28px " + MONO;
+    x.fillText("CERTIFICADO DE CONCLUSÃO", 72, 240);
+    x.font = "400 36px " + FONTE; x.fillStyle = "#4a4a47";
+    x.fillText("Certificamos que", 72, 330);
+    x.fillStyle = "#141414";
+    var tamanho = 96;
+    x.font = "900 " + tamanho + "px " + FONTE;
+    while (x.measureText(nome).width > canhotoX - 170 && tamanho > 42) {
+      tamanho -= 6; x.font = "900 " + tamanho + "px " + FONTE;
+    }
+    x.fillText(nome, 72, 445);
+    x.fillStyle = "#e2001a"; x.fillRect(72, 482, 190, 10);
+    x.fillStyle = "#4a4a47"; x.font = "400 37px " + FONTE;
+    x.fillText("percorreu as seis estações da trilha de agentes", 72, 580);
+    x.fillText("pessoais com Muse e os protocolos MCP, Poppy,", 72, 634);
+    x.fillText("UCP, ACP, AP2 e A2A do comércio agêntico.", 72, 688);
+    /* mapa da linha em miniatura */
+    var cores = ["#e2001a", "#007a3d", "#e67e00", "#005ca9", "#6c3483", "#141414"];
+    var codigos = ["DES", "MCP", "POP", "COM", "CON", "MIS"];
+    x.strokeStyle = "#141414"; x.lineWidth = 7;
+    x.beginPath(); x.moveTo(92, 800); x.lineTo(canhotoX - 110, 800); x.stroke();
+    for (var i = 0; i < 6; i++) {
+      var px = 92 + i * ((canhotoX - 202) / 5);
+      x.beginPath(); x.arc(px, 800, 19, 0, Math.PI * 2);
+      x.fillStyle = cores[i]; x.fill();
+      x.fillStyle = "#141414"; x.textAlign = "center";
+      x.font = "600 25px " + MONO;
+      x.fillText(codigos[i], px, 862);
+    }
+    x.textAlign = "left"; x.fillStyle = "#4a4a47";
+    x.font = "600 27px " + MONO;
     var data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-    x.fillStyle = "#ffb020"; x.font = "800 42px system-ui, sans-serif";
-    x.fillText(nivelAtual().icone + " " + nivelAtual().nome + "  ·  " + estado.xp + " XP", W / 2, 810);
-    x.fillStyle = "#b9aede"; x.font = "400 33px system-ui, sans-serif";
-    x.fillText(data + "  ·  Código de verificação: " + codigoVerificacao(nome), W / 2, 900);
-    x.font = "400 29px system-ui, sans-serif";
-    x.fillText("jeanmeira.github.io/trilha-agentes-muse", W / 2, 985);
+    x.fillText(data.toUpperCase() + "  ·  JEANMEIRA.GITHUB.IO/TRILHA-AGENTES-MUSE", 72, 990);
+    x.strokeStyle = "#141414"; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48);
     return c.toDataURL("image/png");
   }
 
@@ -203,7 +249,7 @@
     $("#cert-download").href = url;
     $("#cert-acoes").hidden = false;
     confetes();
-    toast("Certificado gerado. Parabéns, " + nome.split(" ")[0] + "! 🏆");
+    toast("Certificado emitido. Parabéns, " + nome.split(" ")[0] + ".");
   });
   $("#cert-imprimir").addEventListener("click", function () { window.print(); });
   if (estado.nome) $("#cert-nome").value = estado.nome;
@@ -217,7 +263,7 @@
     if (!confirm("Apagar todo o progresso salvo neste navegador e recomeçar a trilha?")) return;
     estado = padrao(); salvar(); renderProgresso(); renderMapa();
     $("#modulo").hidden = true; $("#cert-acoes").hidden = true;
-    toast("Progresso apagado. Nova jornada, novo XP. 🌱");
+    toast("Progresso apagado. De volta à estação 1.");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
