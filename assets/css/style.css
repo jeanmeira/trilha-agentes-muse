@@ -452,3 +452,19 @@ h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;line-height:1.08;
   .d-camadas .d-camada:nth-child(n){margin-left:0}
   .convite .btn{flex:1;text-align:center}
 }
+
+/* diagramas mobile first */
+#toast{opacity:0;visibility:hidden}
+#toast.mostra{opacity:1;visibility:visible}
+@media (max-width:720px){
+  .diagrama{padding:.95rem 1rem;margin-top:.9rem}
+  .d-fluxo{flex-direction:column;align-items:stretch;gap:.3rem}
+  .d-fluxo .d-no{width:100%;padding:.6rem .8rem;font-size:.95rem}
+  .d-fluxo .d-seta{align-self:center;transform:rotate(90deg);line-height:1;font-size:.95rem}
+  .d-comparativo{grid-template-columns:1fr}
+  .d-checklist .d-item{font-size:.97rem}
+  .passo h2{font-size:1.5rem}
+  .cartao-texto{padding:.95rem 1.05rem}
+  .exemplo{font-size:.97rem}
+  .termos{margin-top:.8rem}
+}
