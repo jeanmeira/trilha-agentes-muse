@@ -473,3 +473,30 @@ h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;line-height:1.08;
   .passo-pratica h2{font-size:1.28rem}
   .passo-pratica .selo{margin-bottom:.45rem}
 }
+
+/* auditoria mobile: seta nunca órfã, pista de scroll, topo e navegação */
+.d-fluxo .d-unidade{display:inline-flex;align-items:center;gap:.45rem}
+.palco.tem-abaixo,.inicio-grade.tem-abaixo{
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent);
+}
+.folha-fechar{position:sticky;top:0;float:right;margin:-.4rem -.4rem 0 1rem;z-index:2}
+@media (max-width:720px){
+  .d-fluxo .d-unidade{flex-direction:column;align-items:stretch;gap:.3rem;width:100%}
+  .d-fluxo .d-unidade:first-child .d-seta{display:none}
+}
+@media (max-width:480px){
+  .topo{gap:.55rem;padding:.6rem .8rem}
+  .marca{font-size:1rem;gap:.45rem}
+  .marca-ponto{width:22px;height:22px}
+  .topo-dir{gap:.45rem}
+  .xp-pill{font-size:.78rem;padding:.26rem .6rem}
+  .btn-icone{width:34px;height:34px}
+  .btn-instalar{font-size:.7rem}
+  .no .circulo{width:64px;height:64px;font-size:.72rem}
+  .no .rotulo strong{font-size:.98rem}
+  .no .rotulo small{font-size:.8rem}
+}
+@media (max-width:380px){
+  .nav-inferior button{padding:.4rem .9rem}
+}
