@@ -4,90 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trilha Agêntica — Agentes pessoais com Muse, MCP e Poppy</title>
-<meta name="description" content="Trilha de aprendizado gamificada sobre agentes pessoais com Muse e os protocolos do comércio agêntico: MCP, Poppy, UCP, ACP, AP2 e A2A. Progressão, quizzes, badges e certificado.">
-<meta name="theme-color" content="#0b0714">
+<meta name="description" content="Trilha de aprendizado gamificada sobre agentes pessoais com Muse e os protocolos do comércio agêntico: MCP, Poppy, UCP, ACP, AP2 e A2A. 6 estações, 18 lições, 24 perguntas, certificado ao final.">
+<meta name="theme-color" content="#141414">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div>
 
 <header class="topo">
-  <a class="marca" href="#inicio"><span class="marca-icone">✦</span> Trilha Agêntica</a>
+  <a class="marca" href="#inicio"><span class="marca-sinal" aria-hidden="true"></span>Trilha Agêntica</a>
+  <p class="topo-linha" aria-hidden="true">Linha Muse · sentido: agente pessoal</p>
   <div class="topo-acoes">
-    <button id="btn-instalar" class="btn btn-fantasma" hidden>Instalar app</button>
-    <button id="btn-reset" class="btn btn-fantasma" title="Apagar progresso salvo neste navegador">Recomeçar</button>
+    <button id="btn-instalar" class="btn btn-linha" hidden>Instalar app</button>
+    <button id="btn-reset" class="btn btn-linha" title="Apagar progresso salvo neste navegador">Recomeçar</button>
   </div>
 </header>
 
 <main id="inicio">
   <section class="hero">
-    <p class="selo">Gamificado · Offline-ready · Certificado ao final</p>
-    <h1>Seu agente pessoal<br><span class="grad">trabalha por você.</span><br>Você aprende como.</h1>
-    <p class="hero-sub">Uma trilha didática e divertida sobre agentes pessoais com <strong>Muse</strong> e os protocolos que fazem o comércio agêntico funcionar: <strong>MCP</strong>, <strong>Poppy</strong>, UCP, ACP, AP2 e A2A. Analogias, exemplos reais, quizzes e um certificado com seu nome.</p>
-    <div class="hero-cta">
-      <a href="#trilha" class="btn btn-primario" id="btn-continuar">Começar a trilha →</a>
-      <a href="#como-funciona" class="btn btn-secundario">Como funciona</a>
+    <div class="hero-grade">
+      <div class="hero-texto">
+        <p class="kicker">Curso livre · 6 estações · 18 lições · 24 perguntas</p>
+        <h1>Seu agente<br>pessoal trabalha<br>por você.<br><em>Aprenda como.</em></h1>
+        <p class="hero-sub">Uma linha de aprendizado sobre agentes pessoais com <strong>Muse</strong> e os protocolos do comércio agêntico — <strong>MCP</strong>, <strong>Poppy</strong>, UCP, ACP, AP2 e A2A. Cada estação tem analogia, exemplo prático, um prompt para testar e um quiz que ensina.</p>
+        <div class="hero-cta">
+          <a href="#trilha" class="btn btn-solido" id="btn-continuar">Embarcar na estação 1</a>
+          <a href="#como-funciona" class="btn btn-linha">Como funciona</a>
+        </div>
+      </div>
+      <aside class="painel" role="region" aria-label="Seu progresso">
+        <p class="painel-titulo">Painel do passageiro</p>
+        <p class="painel-nivel"><span id="nivel-icone">I</span><strong id="nivel-nome">Curioso</strong></p>
+        <p class="painel-detalhe" id="nivel-detalhe">0 de 1380 XP · 0 de 6 estações</p>
+        <div class="trilho" aria-hidden="true"><span id="barra-xp"></span></div>
+        <div class="badges" id="badges" aria-label="Carimbos conquistados"></div>
+      </aside>
     </div>
-    <div class="painel-progresso" role="region" aria-label="Seu progresso">
-      <div class="nivel"><span id="nivel-icone">🌱</span><div><strong id="nivel-nome">Curioso</strong><small id="nivel-detalhe">0 XP · módulo 1 de 6</small></div></div>
-      <div class="barra" aria-hidden="true"><span id="barra-xp"></span></div>
-      <div class="badges" id="badges" aria-label="Conquistas"></div>
-    </div>
+
+    <figure class="mapa-linha" aria-label="Mapa da linha: seis estações, do Despertar à Missão Final">
+      <svg viewBox="0 0 1200 190" role="img" aria-hidden="true">
+        <line class="linha-base" x1="40" y1="86" x2="1160" y2="86"/>
+        <g class="estacao"><circle cx="40" cy="86" r="13"/><text x="40" y="52">DES</text><text class="est-nome" x="40" y="132">Despertar</text></g>
+        <g class="estacao"><circle cx="264" cy="86" r="13"/><text x="264" y="52">MCP</text><text class="est-nome" x="264" y="132">MCP</text></g>
+        <g class="estacao"><circle cx="488" cy="86" r="13"/><text x="488" y="52">POP</text><text class="est-nome" x="488" y="132">Poppy</text></g>
+        <g class="estacao"><circle cx="712" cy="86" r="13"/><text x="712" y="52">COM</text><text class="est-nome" x="712" y="132">Comércio</text></g>
+        <g class="estacao"><circle cx="936" cy="86" r="13"/><text x="936" y="52">CON</text><text class="est-nome" x="936" y="132">Confiança</text></g>
+        <g class="estacao terminal"><circle cx="1160" cy="86" r="16"/><text x="1160" y="52">MIS</text><text class="est-nome" x="1160" y="136">Missão Final</text></g>
+      </svg>
+      <figcaption>Linha Agêntica — embarque na estação 1. Cada estação concluída carimba seu passe e libera a próxima.</figcaption>
+    </figure>
   </section>
 
-  <section id="como-funciona" class="como">
-    <article><span>🗺️</span><h2>6 módulos, um mapa</h2><p>Cada módulo desbloqueia o próximo. Lições curtas, com analogia, exemplo prático e um prompt para testar no Muse.</p></article>
-    <article><span>🎯</span><h2>Quiz que ensina</h2><p>4 perguntas por módulo, com explicação imediata. Acertar rende XP; errar também ensina — e você pode tentar de novo.</p></article>
-    <article><span>🏆</span><h2>Certificado seu</h2><p>Complete a trilha e gere um certificado em PNG com seu nome, XP e código de verificação, direto do navegador.</p></article>
-    <article><span>📴</span><h2>Leve e offline</h2><p>Sem servidor e sem cadastro: progresso salvo no seu navegador, cache inteligente e PWA instalável para estudar sem internet.</p></article>
+  <section id="como-funciona" class="regras">
+    <h2 class="secao-titulo">Regras da linha</h2>
+    <dl class="regras-lista">
+      <div><dt>Progressão</dt><dd>6 estações em sequência. Concluir uma libera a seguinte — sem atalho, sem pular catraca.</dd></div>
+      <div><dt>Quiz</dt><dd>4 perguntas por estação, explicação imediata e 75% para passar. Errar é grátis: tente de novo.</dd></div>
+      <div><dt>XP e níveis</dt><dd>Até 1.380 XP, de Curioso a Mestre Agêntico. Refazer o quiz só rende o XP que ainda falta.</dd></div>
+      <div><dt>Certificado</dt><dd>Ao fim da linha, um bilhete-certificado em PNG com seu nome, XP e código de verificação.</dd></div>
+      <div><dt>Offline</dt><dd>Sem servidor e sem cadastro. Progresso no seu navegador, PWA instalável, funciona sem internet.</dd></div>
+    </dl>
   </section>
 
   <section id="trilha" class="trilha">
-    <h2 class="secao-titulo">O mapa da trilha</h2>
-    <p class="secao-sub">Toque num módulo desbloqueado para abrir as lições e o quiz.</p>
-    <div id="mapa" class="mapa"></div>
+    <h2 class="secao-titulo">Quadro de estações</h2>
+    <p class="secao-sub">Selecione uma estação liberada para abrir as lições e o quiz.</p>
+    <div id="mapa" class="quadro"></div>
   </section>
 
   <section id="modulo" class="modulo" hidden aria-live="polite"></section>
 
   <section id="certificado" class="certificado" hidden>
-    <h2 class="secao-titulo">🏆 Você concluiu a Trilha Agêntica</h2>
-    <p class="secao-sub">Digite seu nome e gere seu certificado. Ele é criado no seu navegador — nada sai daqui.</p>
+    <h2 class="secao-titulo">Fim da linha. Você chegou.</h2>
+    <p class="secao-sub">Digite seu nome e emita seu bilhete-certificado. Ele é gerado no seu navegador — nada sai daqui.</p>
     <form id="form-cert" class="form-cert">
       <label>Nome no certificado
         <input id="cert-nome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Jean Meira" required>
       </label>
-      <button class="btn btn-primario" type="submit">Gerar certificado</button>
+      <button class="btn btn-solido" type="submit">Emitir certificado</button>
     </form>
     <canvas id="cert-canvas" width="1600" height="1131" hidden></canvas>
     <div id="cert-acoes" hidden>
       <img id="cert-img" alt="Prévia do seu certificado da Trilha Agêntica">
       <div class="hero-cta">
-        <a id="cert-download" class="btn btn-primario" download="certificado-trilha-agentica.png">Baixar PNG</a>
-        <button id="cert-imprimir" class="btn btn-secundario" type="button">Imprimir / salvar PDF</button>
+        <a id="cert-download" class="btn btn-solido" download="certificado-trilha-agentica.png">Baixar PNG</a>
+        <button id="cert-imprimir" class="btn btn-linha" type="button">Imprimir / salvar PDF</button>
       </div>
     </div>
   </section>
 
   <section class="pilha">
-    <h2 class="secao-titulo">A pilha, em uma olhada</h2>
-    <div class="pilha-grid">
-      <div><strong>🔌 MCP</strong><span>Como o agente chama ferramentas e lê dados</span></div>
-      <div><strong>🌸 Poppy</strong><span>Quem o agente é e o que ele pode fazer</span></div>
-      <div><strong>🛒 UCP · ACP</strong><span>Como a compra acontece, do catálogo ao checkout</span></div>
-      <div><strong>🛡️ AP2</strong><span>Como provar que você autorizou</span></div>
-      <div><strong>🤝 A2A</strong><span>Como agentes negociam entre si</span></div>
-      <div><strong>✦ Muse</strong><span>Seu agente pessoal, trabalhando por você</span></div>
-    </div>
+    <h2 class="secao-titulo">A pilha, estação por estação</h2>
+    <table class="tabela-pilha">
+      <tbody>
+        <tr><th scope="row">Muse</th><td>Seu agente pessoal, trabalhando por você</td><td class="cod">EST. 1</td></tr>
+        <tr><th scope="row">MCP</th><td>Como o agente chama ferramentas e lê dados</td><td class="cod">EST. 2</td></tr>
+        <tr><th scope="row">Poppy</th><td>Quem o agente é e o que ele pode fazer</td><td class="cod">EST. 3</td></tr>
+        <tr><th scope="row">UCP · ACP</th><td>Como a compra acontece, do catálogo ao checkout</td><td class="cod">EST. 4</td></tr>
+        <tr><th scope="row">AP2</th><td>Como provar que foi você quem autorizou</td><td class="cod">EST. 5</td></tr>
+        <tr><th scope="row">A2A</th><td>Como agentes negociam entre si</td><td class="cod">EST. 6</td></tr>
+      </tbody>
+    </table>
   </section>
 </main>
 
 <footer>
-  <p>Feito com Muse, do zero, em HTML, CSS e JavaScript puros — sem build, sem servidor, hospedado no GitHub Pages.</p>
-  <p><a href="https://github.com/jeanmeira/trilha-agentes-muse">Código no GitHub</a> · Progresso salvo só no seu navegador (localStorage)</p>
+  <p><strong>Trilha Agêntica</strong> — feita com Muse, do zero, em HTML, CSS e JavaScript puros. Sem build, sem servidor, hospedada no GitHub Pages.</p>
+  <p><a href="https://github.com/jeanmeira/trilha-agentes-muse">Código no GitHub</a> · Progresso salvo só no seu navegador</p>
 </footer>
 
 <canvas id="confetes" aria-hidden="true"></canvas>
