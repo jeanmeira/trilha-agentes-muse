@@ -384,7 +384,7 @@
     x.textAlign = "left"; x.fillStyle = "#5a5a78";
     x.font = "600 27px " + MONO;
     var data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-    x.fillText(data.toUpperCase() + "  ·  JEANMEIRA.GITHUB.IO/TRILHA-AGENTES-MUSE", 96, 1052);
+    x.fillText(data.toUpperCase() + "  ·  TRILHA AGÊNTICA", 96, 1052);
     return c.toDataURL("image/png");
   }
 
