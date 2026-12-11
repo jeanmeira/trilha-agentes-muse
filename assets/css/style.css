@@ -173,11 +173,11 @@ h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;line-height:1.08;
 .passo-contador{font-family:var(--mono);font-weight:600;color:var(--texto-2);font-variant-numeric:tabular-nums}
 .palco{
   flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;
-  display:flex;flex-direction:column;justify-content:center;
-  max-width:760px;width:100%;margin:0 auto;padding:1.2rem 0;
+  display:flex;flex-direction:column;
+  max-width:760px;width:100%;margin:0 auto;padding:1rem 0;
 }
 .palco::-webkit-scrollbar{display:none}
-.palco .passo{animation:entra .38s cubic-bezier(.22,1,.36,1)}
+.palco .passo{animation:entra .38s cubic-bezier(.22,1,.36,1);margin:auto 0;width:100%}
 .passo .selo{
   margin:0 0 .8rem;font-family:var(--mono);font-size:.78rem;font-weight:600;
   text-transform:uppercase;letter-spacing:.14em;color:var(--cor,var(--rosa));
@@ -334,4 +334,14 @@ h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;line-height:1.08;
   body{height:auto;overflow:visible}
   #tela-cert{display:block!important}
   .tela:not(#tela-cert){display:none!important}
+}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .passo h2{font-size:1.65rem}
+  .cartao-texto{padding:1rem 1.1rem;margin-top:.9rem}
+  .analogia{font-size:1.02rem}
+  .prompt{margin-top:.9rem;padding:.9rem 1.1rem}
+  .pergunta-txt{font-size:1.35rem}
+  .opcao{padding:.85rem 1rem}
 }
