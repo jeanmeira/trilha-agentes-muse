@@ -468,3 +468,8 @@ h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;line-height:1.08;
   .exemplo{font-size:.97rem}
   .termos{margin-top:.8rem}
 }
+
+@media (max-width:720px){
+  .passo-pratica h2{font-size:1.28rem}
+  .passo-pratica .selo{margin-bottom:.45rem}
+}
