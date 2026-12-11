@@ -3,18 +3,18 @@ window.TRILHA = {
   titulo: "Trilha Agêntica",
   subtitulo: "Agentes pessoais com Muse, MCP, Poppy e comércio agêntico",
   niveis: [
-    { xp: 0, nome: "Curioso", icone: "🌱" },
-    { xp: 200, nome: "Explorador", icone: "🧭" },
-    { xp: 450, nome: "Operador", icone: "🛠️" },
-    { xp: 750, nome: "Arquiteto", icone: "🏛️" },
-    { xp: 1050, nome: "Mestre Agêntico", icone: "👑" }
+    { xp: 0, nome: "Curioso", icone: "I" },
+    { xp: 200, nome: "Explorador", icone: "II" },
+    { xp: 450, nome: "Operador", icone: "III" },
+    { xp: 750, nome: "Arquiteto", icone: "IV" },
+    { xp: 1050, nome: "Mestre Agêntico", icone: "V" }
   ],
   modulos: [
     {
-      id: "despertar", numero: 1, icone: "✨", cor: "#7c5cff",
+      id: "despertar", numero: 1, icone: "DES", cor: "#e2001a",
       titulo: "O Despertar do Agente Pessoal",
       promessa: "Entenda por que um agente pessoal não é só um chatbot com outro nome.",
-      badge: { nome: "Primeiro Contato", icone: "👋" },
+      badge: { nome: "Primeiro Contato", icone: "CARIMBO" },
       licoes: [
         {
           titulo: "Chatbot responde. Agente resolve.",
@@ -46,10 +46,10 @@ window.TRILHA = {
       ]
     },
     {
-      id: "mcp", numero: 2, icone: "🔌", cor: "#00c2a8",
+      id: "mcp", numero: 2, icone: "MCP", cor: "#007a3d",
       titulo: "MCP: a Tomada Universal",
       promessa: "Como um agente ganha mãos: ferramentas, dados e contexto com um padrão só.",
-      badge: { nome: "Eletricista de Agentes", icone: "⚡" },
+      badge: { nome: "Eletricista de Agentes", icone: "CARIMBO" },
       licoes: [
         {
           titulo: "O problema das mil tomadas",
@@ -81,10 +81,10 @@ window.TRILHA = {
       ]
     },
     {
-      id: "poppy", numero: 3, icone: "🌸", cor: "#ff5c8a",
+      id: "poppy", numero: 3, icone: "POP", cor: "#e67e00",
       titulo: "Poppy: o Crachá e a Procuração",
       promessa: "Como seu agente se apresenta a uma empresa, prova quem representa e respeita seus limites.",
-      badge: { nome: "Diplomata Agêntico", icone: "🪪" },
+      badge: { nome: "Diplomata Agêntico", icone: "CARIMBO" },
       licoes: [
         {
           titulo: "Quem é você, agente?",
@@ -116,10 +116,10 @@ window.TRILHA = {
       ]
     },
     {
-      id: "comercio", numero: 4, icone: "🛒", cor: "#ffb020",
+      id: "comercio", numero: 4, icone: "COM", cor: "#005ca9",
       titulo: "Comércio Agêntico na Prática",
       promessa: "UCP, ACP e a jornada completa: descobrir, montar o carrinho e fechar a compra.",
-      badge: { nome: "Comprador Profissional", icone: "🧾" },
+      badge: { nome: "Comprador Profissional", icone: "CARIMBO" },
       licoes: [
         {
           titulo: "A jornada sem vitrine",
@@ -151,10 +151,10 @@ window.TRILHA = {
       ]
     },
     {
-      id: "confianca", numero: 5, icone: "🛡️", cor: "#4da3ff",
+      id: "confianca", numero: 5, icone: "CON", cor: "#6c3483",
       titulo: "Confiança, Mandatos e Agentes Conversando",
       promessa: "AP2 e A2A: como provar que você autorizou e como agentes negociam entre si.",
-      badge: { nome: "Guardião da Confiança", icone: "🔐" },
+      badge: { nome: "Guardião da Confiança", icone: "CARIMBO" },
       licoes: [
         {
           titulo: "“Ele disse que podia” não basta",
@@ -186,10 +186,10 @@ window.TRILHA = {
       ]
     },
     {
-      id: "missao", numero: 6, icone: "🚀", cor: "#ff7847",
+      id: "missao", numero: 6, icone: "MIS", cor: "#141414",
       titulo: "Missão Final: Projete Seu Agente",
       promessa: "Junte tudo num desenho prático — e conquiste seu certificado.",
-      badge: { nome: "Arquiteto da Própria Vida", icone: "🏆" },
+      badge: { nome: "Arquiteto da Própria Vida", icone: "CARIMBO" },
       licoes: [
         {
           titulo: "Comece por uma dor, não pela tecnologia",
