@@ -136,7 +136,7 @@
     var corpo = "";
     if (v.tipo === "fluxo") {
       corpo = '<div class="d-fluxo">' + v.itens.map(function (item, i) {
-        return (i ? '<span class="d-seta" aria-hidden="true">→</span>' : "") + '<span class="d-no">' + esc(item) + "</span>";
+        return '<span class="d-unidade">' + (i ? '<span class="d-seta" aria-hidden="true">→</span>' : "") + '<span class="d-no">' + esc(item) + "</span></span>";
       }).join("") + "</div>";
     } else if (v.tipo === "camadas") {
       corpo = '<div class="d-camadas">' + v.itens.map(function (item) {
@@ -247,6 +247,7 @@
     }
     ligarTermos(palco);
     palco.scrollTop = 0;
+    requestAnimationFrame(atualizarPistaScroll);
   }
 
   function mostrarFeedback(m, qi) {
@@ -537,6 +538,19 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
 
+  function atualizarPistaScroll() {
+    [$("#palco"), $(".inicio-grade")].forEach(function (el) {
+      if (!el) return;
+      var temAbaixo = el.scrollHeight - el.scrollTop - el.clientHeight > 24;
+      el.classList.toggle("tem-abaixo", temAbaixo);
+    });
+  }
+  [$("#palco"), $(".inicio-grade")].forEach(function (el) {
+    if (el) el.addEventListener("scroll", atualizarPistaScroll, { passive: true });
+  });
+  window.addEventListener("resize", atualizarPistaScroll);
+
   renderProgresso();
   renderMapa();
+  requestAnimationFrame(atualizarPistaScroll);
 })();
