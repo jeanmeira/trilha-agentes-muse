@@ -269,13 +269,21 @@
 
   /* PWA: instalação + service worker para funcionar offline. */
   var promptInstalar = null;
+  function jaInstalado() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+  function esconderInstalar() { promptInstalar = null; $("#btn-instalar").hidden = true; }
+  if (jaInstalado()) esconderInstalar();
+  window.addEventListener("appinstalled", esconderInstalar);
   window.addEventListener("beforeinstallprompt", function (ev) {
-    ev.preventDefault(); promptInstalar = ev; $("#btn-instalar").hidden = false;
+    ev.preventDefault();
+    if (jaInstalado()) return;
+    promptInstalar = ev; $("#btn-instalar").hidden = false;
   });
   $("#btn-instalar").addEventListener("click", function () {
     if (!promptInstalar) return;
     promptInstalar.prompt();
-    promptInstalar.userChoice.then(function () { promptInstalar = null; $("#btn-instalar").hidden = true; });
+    promptInstalar.userChoice.then(esconderInstalar);
   });
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
