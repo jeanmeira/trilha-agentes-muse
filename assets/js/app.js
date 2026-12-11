@@ -113,55 +113,71 @@
   });
 
   /* ---------- estação em passos ----------
-     Passos: 0 = capa, 1..L = lições, L+1..L+Q = quiz, último = resultado. */
-  function totalPassos(m) { return 1 + m.licoes.length + m.quiz.length + 1; }
+     Capa, cada lição em 2 passos curtos, quiz 1 pergunta por tela, resultado. */
+  function montarPassos(m) {
+    var passos = [{ tipo: "capa" }];
+    m.licoes.forEach(function (l, j) {
+      passos.push({ tipo: "licao", licao: j, parte: 1 });
+      passos.push({ tipo: "licao", licao: j, parte: 2 });
+    });
+    m.quiz.forEach(function (q, qi) { passos.push({ tipo: "quiz", pergunta: qi }); });
+    passos.push({ tipo: "resultado" });
+    return passos;
+  }
 
   function abrirEstacao(i) {
-    sessao = { modulo: i, passo: 0, respostas: [], conferida: false, xpGanho: 0 };
+    sessao = { modulo: i, passo: 0, respostas: [], conferida: false, xpGanho: 0, registrado: false, passos: montarPassos(modulos[i]) };
     irPara("estacao");
     renderPasso();
   }
 
   function renderPasso() {
-    var m = modulos[sessao.modulo], p = sessao.passo, L = m.licoes.length, Q = m.quiz.length;
+    var m = modulos[sessao.modulo], passo = sessao.passos[sessao.passo];
     var palco = $("#palco"), fb = $("#feedback");
     fb.hidden = true; fb.className = "feedback";
-    $("#passo-progresso").style.width = Math.round(p / (totalPassos(m) - 1) * 100) + "%";
-    $("#passo-contador").textContent = (p + 1) + "/" + totalPassos(m);
-    $("#btn-voltar").style.visibility = p === 0 ? "hidden" : "visible";
+    $("#passo-progresso").style.width = Math.round(sessao.passo / (sessao.passos.length - 1) * 100) + "%";
+    $("#passo-contador").textContent = (sessao.passo + 1) + "/" + sessao.passos.length;
+    $("#btn-voltar").style.visibility = sessao.passo === 0 ? "hidden" : "visible";
+    $("#btn-voltar").textContent = "Voltar";
     var proximo = $("#btn-proximo");
     proximo.disabled = false;
     palco.style.setProperty("--cor", m.cor);
 
-    if (p === 0) {
+    if (passo.tipo === "capa") {
       palco.innerHTML = '<div class="passo"><p class="selo">Estação ' + m.numero + " de " + modulos.length + " · " + m.icone + "</p>"
         + "<h2>" + esc(m.titulo) + '</h2><p class="promessa">' + esc(m.promessa) + "</p>"
-        + '<div class="cartao-texto"><p><strong>' + L + " lições curtas</strong> e <strong>" + Q + " perguntas</strong>. Acerte pelo menos 75% do quiz para carimbar o passe com <strong>" + esc(m.badge.nome) + "</strong> e liberar a próxima estação.</p></div></div>";
+        + '<div class="cartao-texto"><p><strong>' + m.licoes.length + " lições curtas</strong> e <strong>" + m.quiz.length + " perguntas</strong>. Acerte pelo menos 75% do quiz para carimbar o passe com <strong>" + esc(m.badge.nome) + "</strong> e liberar a próxima estação.</p></div></div>";
       proximo.textContent = "Começar a lição 1";
-    } else if (p <= L) {
-      var l = m.licoes[p - 1];
-      palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + p + " de " + L + " · " + m.icone + "</p>"
+    } else if (passo.tipo === "licao" && passo.parte === 1) {
+      var l = m.licoes[passo.licao];
+      palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + (passo.licao + 1) + " de " + m.licoes.length + " · " + m.icone + "</p>"
         + "<h2>" + esc(l.titulo) + "</h2>"
-        + '<div class="cartao-texto"><p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + '</p><p class="exemplo">' + esc(l.exemplo) + "</p></div>"
-        + '<div class="prompt"><code>“' + esc(l.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l.prompt) + '">Copiar prompt</button></div></div>';
-      proximo.textContent = p < L ? "Próxima lição" : "Ir para o quiz";
+        + '<div class="cartao-texto"><p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + "</p></div></div>";
+      proximo.textContent = "Ver na prática";
+    } else if (passo.tipo === "licao") {
+      var l2 = m.licoes[passo.licao];
+      palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + (passo.licao + 1) + " de " + m.licoes.length + " · na prática</p>"
+        + "<h2>" + esc(l2.titulo) + "</h2>"
+        + '<div class="cartao-texto"><p class="exemplo">' + esc(l2.exemplo) + "</p></div>"
+        + '<div class="prompt"><code>“' + esc(l2.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l2.prompt) + '">Copiar prompt</button></div></div>';
+      proximo.textContent = passo.licao < m.licoes.length - 1 ? "Próxima lição" : "Ir para o quiz";
       var copiar = palco.querySelector(".copiar");
       copiar.addEventListener("click", function () {
         var txt = copiar.getAttribute("data-texto");
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. Cole no Muse e teste."); });
         else toast(txt);
       });
-    } else if (p <= L + Q) {
-      var qi = p - L - 1, q = m.quiz[qi];
+    } else if (passo.tipo === "quiz") {
+      var qi = passo.pergunta, q = m.quiz[qi];
       var escolhida = sessao.respostas[qi];
-      palco.innerHTML = '<div class="passo"><p class="selo">Quiz · pergunta ' + (qi + 1) + " de " + Q + "</p>"
+      palco.innerHTML = '<div class="passo"><p class="selo">Quiz · pergunta ' + (qi + 1) + " de " + m.quiz.length + "</p>"
         + '<p class="pergunta-txt">' + esc(q.pergunta) + '</p><div class="opcoes">'
         + q.opcoes.map(function (op, oi) {
             return '<button type="button" class="opcao' + (escolhida === oi ? " escolhida" : "") + '" data-opcao="' + oi + '">'
               + '<span class="letra">' + "ABCD"[oi] + "</span><span>" + esc(op) + "</span></button>";
           }).join("")
         + "</div></div>";
-      proximo.textContent = sessao.conferida ? (qi < Q - 1 ? "Próxima pergunta" : "Ver resultado") : "Conferir";
+      proximo.textContent = sessao.conferida ? (qi < m.quiz.length - 1 ? "Próxima pergunta" : "Ver resultado") : "Conferir";
       proximo.disabled = escolhida == null && !sessao.conferida;
       Array.prototype.forEach.call(palco.querySelectorAll(".opcao"), function (b) {
         b.addEventListener("click", function () {
@@ -232,18 +248,19 @@
 
   $("#btn-proximo").addEventListener("click", function () {
     if (!sessao) return;
-    var m = modulos[sessao.modulo], L = m.licoes.length, Q = m.quiz.length, p = sessao.passo;
-    if (p > L && p <= L + Q && !sessao.conferida) {
+    var m = modulos[sessao.modulo], passo = sessao.passos[sessao.passo];
+    if (passo.tipo === "quiz" && !sessao.conferida) {
       sessao.conferida = true;
       renderPasso();
       return;
     }
-    if (p === totalPassos(m) - 1) {
+    if (passo.tipo === "resultado") {
       var acertos = m.quiz.reduce(function (t, q, qi) { return t + (sessao.respostas[qi] === q.correta ? 1 : 0); }, 0);
-      var passou = acertos >= Math.ceil(Q * 0.75);
+      var passou = acertos >= Math.ceil(m.quiz.length * 0.75);
       if (passou && sessao.modulo === modulos.length - 1) { irPara("cert"); return; }
       if (passou) { abrirEstacao(sessao.modulo + 1); return; }
-      sessao.passo = L + 1; sessao.respostas = []; sessao.conferida = false; sessao.registrado = false; sessao.xpGanho = 0;
+      sessao.passo = sessao.passos.findIndex(function (p) { return p.tipo === "quiz"; });
+      sessao.respostas = []; sessao.conferida = false; sessao.registrado = false; sessao.xpGanho = 0;
       renderPasso();
       return;
     }
@@ -253,8 +270,7 @@
 
   $("#btn-voltar").addEventListener("click", function () {
     if (!sessao) return;
-    var m = modulos[sessao.modulo];
-    if (sessao.passo === totalPassos(m) - 1) { irPara("inicio", true); return; }
+    if (sessao.passos[sessao.passo].tipo === "resultado") { irPara("inicio", true); return; }
     if (sessao.passo > 0) { sessao.passo--; sessao.conferida = false; renderPasso(); }
   });
   $("#btn-sair").addEventListener("click", function () { irPara("inicio", true); });
