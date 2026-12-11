@@ -1,4 +1,5 @@
-/* Trilha Agêntica — motor de progressão, quizzes e certificado.
+/* Trilha Agêntica — app de uma tela por vez.
+   Caminho de estações, lições em passos, quiz uma pergunta por tela.
    Sem servidor: estado em localStorage, cache via service worker. */
 (function () {
   "use strict";
@@ -6,6 +7,8 @@
   var XP_LICAO = 20, XP_ACERTO = 30, XP_MODULO = 50;
   var modulos = window.TRILHA.modulos;
   var estado = carregar();
+  var telaAtual = "inicio";
+  var sessao = null; /* { modulo, passo, respostas:[], conferida:bool } */
 
   function padrao() { return { xp: 0, concluidos: {}, melhores: {}, nome: "" }; }
   function carregar() {
@@ -26,123 +29,248 @@
   }
   function desbloqueado(i) { return i === 0 || !!estado.concluidos[modulos[i - 1].id]; }
   function todosConcluidos() { return modulos.every(function (m) { return estado.concluidos[m.id]; }); }
+  function proximaEstacao() {
+    var i = modulos.findIndex(function (m, j) { return desbloqueado(j) && !estado.concluidos[m.id]; });
+    return i;
+  }
 
   function toast(msg) {
     var t = $("#toast"); t.textContent = msg; t.classList.add("mostra");
     setTimeout(function () { t.classList.remove("mostra"); }, 3400);
   }
+  function xpFlutua(texto) {
+    var el = document.createElement("span");
+    el.className = "xp-flutua"; el.textContent = texto;
+    el.style.left = (innerWidth / 2 - 30) + "px";
+    el.style.top = (innerHeight * 0.62) + "px";
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 1250);
+  }
 
+  /* ---------- navegação entre telas ---------- */
+  function irPara(tela, voltando) {
+    ["inicio", "estacao", "cert", "guia"].forEach(function (t) {
+      var el = $("#tela-" + t);
+      el.hidden = t !== tela;
+      el.classList.remove("entrando", "voltando");
+    });
+    var alvo = $("#tela-" + tela);
+    void alvo.offsetWidth;
+    alvo.classList.add(voltando ? "voltando" : "entrando");
+    telaAtual = tela;
+    Array.prototype.forEach.call(document.querySelectorAll(".nav-inferior button"), function (b) {
+      b.classList.toggle("ativo", b.getAttribute("data-ir") === tela || (tela === "estacao" && b.getAttribute("data-ir") === "inicio"));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ir]"), function (b) {
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      irPara(b.getAttribute("data-ir"), b.getAttribute("data-ir") === "inicio");
+    });
+  });
+
+  /* ---------- início: progresso + caminho ---------- */
   function renderProgresso() {
     var n = nivelAtual(), feitos = modulos.filter(function (m) { return estado.concluidos[m.id]; }).length;
+    $("#xp-pill").textContent = estado.xp + " XP";
     $("#nivel-icone").textContent = n.icone;
     $("#nivel-nome").textContent = n.nome;
     $("#nivel-detalhe").textContent = estado.xp + " de " + xpMaximo() + " XP · " + feitos + " de " + modulos.length + " estações";
     $("#barra-xp").style.width = Math.min(100, Math.round(estado.xp / xpMaximo() * 100)) + "%";
     $("#badges").innerHTML = modulos.map(function (m) {
       var ganho = !!estado.concluidos[m.id];
-      return '<span class="badge' + (ganho ? " ganho" : "") + '">' + esc(m.badge.nome) + (ganho ? "" : " · a carimbar") + "</span>";
+      return '<span class="badge' + (ganho ? " ganho" : "") + '">' + esc(m.badge.nome) + "</span>";
     }).join("");
-    $("#btn-continuar").textContent = feitos === 0 ? "Embarcar na estação 1" : (todosConcluidos() ? "Ver meu certificado" : "Continuar de onde parei");
-    $("#certificado").hidden = !todosConcluidos();
+    var prox = proximaEstacao();
+    $("#btn-continuar").textContent = todosConcluidos() ? "Ver meu certificado"
+      : feitos === 0 ? "Começar a trilha"
+      : "Continuar: estação " + (prox + 1) + " · " + modulos[prox].icone;
+    $("#nav-cert").disabled = !todosConcluidos();
   }
 
   function renderMapa() {
+    var prox = proximaEstacao();
     $("#mapa").innerHTML = modulos.map(function (m, i) {
       var feito = !!estado.concluidos[m.id], aberto = desbloqueado(i);
-      var estadoTxt = feito ? '<span class="estado ok">Concluída · ' + esc(m.badge.nome) + "</span>"
-        : aberto ? '<span class="estado aberto">Embarque liberado</span>'
-        : '<span class="estado travado">Aguardando estação anterior</span>';
-      var melhor = estado.melhores[m.id] != null ? " · melhor quiz " + estado.melhores[m.id] + "/" + m.quiz.length : "";
-      return '<button type="button" class="estacao-linha' + (feito ? " feita" : "") + '" data-modulo="' + i + '" style="--cor:' + m.cor + '"' + (aberto ? "" : " disabled") + ">"
-        + '<span class="ponto" aria-hidden="true"></span>'
-        + '<span><span class="cod">Estação ' + m.numero + " · " + m.icone + melhor + "</span>"
-        + "<h3>" + esc(m.titulo) + "</h3><p>" + esc(m.promessa) + "</p></span>"
-        + estadoTxt + "</button>";
+      var sub = feito ? "Concluída · " + esc(m.badge.nome)
+        : i === prox ? "Você está aqui"
+        : aberto ? "Liberada" : "Bloqueada";
+      return '<button type="button" class="no' + (feito ? " feita" : "") + (i === prox ? " atual" : "")
+        + '" data-modulo="' + i + '" style="--cor:' + m.cor + '"' + (aberto ? "" : " disabled") + ">"
+        + '<span class="circulo">' + (feito ? "✓" : m.icone) + "</span>"
+        + '<span class="rotulo"><strong>' + esc(m.titulo) + "</strong><small>Estação " + m.numero + " · " + sub + "</small></span>"
+        + "</button>";
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("[data-modulo]"), function (b) {
-      b.addEventListener("click", function () { abrirModulo(Number(b.getAttribute("data-modulo"))); });
+      b.addEventListener("click", function () { abrirEstacao(Number(b.getAttribute("data-modulo"))); });
     });
   }
 
-  function abrirModulo(i) {
-    var m = modulos[i], caixa = $("#modulo");
-    caixa.hidden = false;
-    caixa.style.setProperty("--cor", m.cor);
-    var licoes = m.licoes.map(function (l, j) {
-      return '<article class="licao"><p class="margem"><b>' + (j + 1) + "</b>Lição " + (j + 1) + " de " + m.licoes.length + '</p><div><h3>' + esc(l.titulo) + "</h3>"
-        + '<p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + "</p>"
-        + '<p class="exemplo">' + esc(l.exemplo) + "</p>"
-        + '<div class="prompt"><code>“' + esc(l.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l.prompt) + '">Copiar prompt</button></div></div></article>';
-    }).join("");
-    var quiz = m.quiz.map(function (q, qi) {
-      var ops = q.opcoes.map(function (op, oi) {
-        return '<label class="opcao"><input type="radio" name="q' + qi + '" value="' + oi + '"><span class="letra">' + "ABCD"[oi] + '</span><span>' + esc(op) + "</span></label>";
-      }).join("");
-      return '<fieldset class="pergunta" data-q="' + qi + '"><legend>' + (qi + 1) + ". " + esc(q.pergunta) + "</legend>" + ops
-        + '<p class="explica" hidden></p></fieldset>';
-    }).join("");
-    caixa.innerHTML = '<p class="selo">Estação ' + m.numero + " · " + m.icone + " · carimbo: " + esc(m.badge.nome) + "</p>"
-      + "<h2>" + esc(m.titulo) + "</h2><p class=\"secao-sub\">" + esc(m.promessa) + "</p>"
-      + licoes
-      + '<form class="quiz" id="form-quiz"><h3>Quiz da estação</h3><p class="secao-sub">Responda as ' + m.quiz.length + " perguntas. Você precisa de pelo menos 75% para concluir o módulo e desbloquear o próximo.</p>"
-      + quiz + '<button class="btn btn-solido" type="submit">Corrigir quiz</button><p class="resultado" id="resultado" aria-live="polite"></p></form>';
-    caixa.scrollIntoView({ behavior: "smooth", block: "start" });
-    Array.prototype.forEach.call(caixa.querySelectorAll(".copiar"), function (b) {
-      b.addEventListener("click", function () {
-        var txt = b.getAttribute("data-texto");
+  $("#btn-continuar").addEventListener("click", function () {
+    if (todosConcluidos()) { irPara("cert"); return; }
+    var i = proximaEstacao();
+    if (i >= 0) abrirEstacao(i);
+  });
+
+  /* ---------- estação em passos ----------
+     Passos: 0 = capa, 1..L = lições, L+1..L+Q = quiz, último = resultado. */
+  function totalPassos(m) { return 1 + m.licoes.length + m.quiz.length + 1; }
+
+  function abrirEstacao(i) {
+    sessao = { modulo: i, passo: 0, respostas: [], conferida: false, xpGanho: 0 };
+    irPara("estacao");
+    renderPasso();
+  }
+
+  function renderPasso() {
+    var m = modulos[sessao.modulo], p = sessao.passo, L = m.licoes.length, Q = m.quiz.length;
+    var palco = $("#palco"), fb = $("#feedback");
+    fb.hidden = true; fb.className = "feedback";
+    $("#passo-progresso").style.width = Math.round(p / (totalPassos(m) - 1) * 100) + "%";
+    $("#passo-contador").textContent = (p + 1) + "/" + totalPassos(m);
+    $("#btn-voltar").style.visibility = p === 0 ? "hidden" : "visible";
+    var proximo = $("#btn-proximo");
+    proximo.disabled = false;
+    palco.style.setProperty("--cor", m.cor);
+
+    if (p === 0) {
+      palco.innerHTML = '<div class="passo"><p class="selo">Estação ' + m.numero + " de " + modulos.length + " · " + m.icone + "</p>"
+        + "<h2>" + esc(m.titulo) + '</h2><p class="promessa">' + esc(m.promessa) + "</p>"
+        + '<div class="cartao-texto"><p><strong>' + L + " lições curtas</strong> e <strong>" + Q + " perguntas</strong>. Acerte pelo menos 75% do quiz para carimbar o passe com <strong>" + esc(m.badge.nome) + "</strong> e liberar a próxima estação.</p></div></div>";
+      proximo.textContent = "Começar a lição 1";
+    } else if (p <= L) {
+      var l = m.licoes[p - 1];
+      palco.innerHTML = '<div class="passo"><p class="selo">Lição ' + p + " de " + L + " · " + m.icone + "</p>"
+        + "<h2>" + esc(l.titulo) + "</h2>"
+        + '<div class="cartao-texto"><p class="analogia">' + esc(l.analogia) + "</p><p>" + esc(l.texto) + '</p><p class="exemplo">' + esc(l.exemplo) + "</p></div>"
+        + '<div class="prompt"><code>“' + esc(l.prompt) + '”</code><button type="button" class="btn copiar" data-texto="' + esc(l.prompt) + '">Copiar prompt</button></div></div>';
+      proximo.textContent = p < L ? "Próxima lição" : "Ir para o quiz";
+      var copiar = palco.querySelector(".copiar");
+      copiar.addEventListener("click", function () {
+        var txt = copiar.getAttribute("data-texto");
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Prompt copiado. Cole no Muse e teste."); });
         else toast(txt);
       });
-    });
-    $("#form-quiz").addEventListener("submit", function (ev) {
-      ev.preventDefault(); corrigir(m, i);
-    });
+    } else if (p <= L + Q) {
+      var qi = p - L - 1, q = m.quiz[qi];
+      var escolhida = sessao.respostas[qi];
+      palco.innerHTML = '<div class="passo"><p class="selo">Quiz · pergunta ' + (qi + 1) + " de " + Q + "</p>"
+        + '<p class="pergunta-txt">' + esc(q.pergunta) + '</p><div class="opcoes">'
+        + q.opcoes.map(function (op, oi) {
+            return '<button type="button" class="opcao' + (escolhida === oi ? " escolhida" : "") + '" data-opcao="' + oi + '">'
+              + '<span class="letra">' + "ABCD"[oi] + "</span><span>" + esc(op) + "</span></button>";
+          }).join("")
+        + "</div></div>";
+      proximo.textContent = sessao.conferida ? (qi < Q - 1 ? "Próxima pergunta" : "Ver resultado") : "Conferir";
+      proximo.disabled = escolhida == null && !sessao.conferida;
+      Array.prototype.forEach.call(palco.querySelectorAll(".opcao"), function (b) {
+        b.addEventListener("click", function () {
+          if (sessao.conferida) return;
+          sessao.respostas[qi] = Number(b.getAttribute("data-opcao"));
+          renderPasso();
+        });
+      });
+      if (sessao.conferida) mostrarFeedback(m, qi);
+    } else {
+      renderResultado(m);
+    }
+    palco.scrollTop = 0;
   }
 
-  function corrigir(m, i) {
-    var acertos = 0;
-    m.quiz.forEach(function (q, qi) {
-      var fs = document.querySelector('[data-q="' + qi + '"]');
-      var sel = fs.querySelector("input:checked");
-      var valor = sel ? Number(sel.value) : -1;
-      if (valor === q.correta) acertos++;
-      Array.prototype.forEach.call(fs.querySelectorAll(".opcao"), function (op, oi) {
-        op.classList.toggle("certa", oi === q.correta);
-        op.classList.toggle("errada", oi === valor && valor !== q.correta);
-      });
-      var ex = fs.querySelector(".explica");
-      ex.hidden = false;
-      ex.textContent = (valor === q.correta ? "✓ " : "✗ ") + q.explica;
+  function mostrarFeedback(m, qi) {
+    var q = m.quiz[qi], valor = sessao.respostas[qi], fb = $("#feedback");
+    Array.prototype.forEach.call(document.querySelectorAll(".opcao"), function (op, oi) {
+      op.disabled = true;
+      op.classList.toggle("certa", oi === q.correta);
+      op.classList.toggle("errada", oi === valor && valor !== q.correta);
     });
+    var certo = valor === q.correta;
+    fb.hidden = false;
+    fb.className = "feedback " + (certo ? "ok" : "erro");
+    fb.innerHTML = "<strong>" + (certo ? "Isso mesmo." : "Quase — olha só:") + "</strong>" + esc(q.explica);
+  }
+
+  function renderResultado(m) {
+    var acertos = m.quiz.reduce(function (t, q, qi) { return t + (sessao.respostas[qi] === q.correta ? 1 : 0); }, 0);
     var necessario = Math.ceil(m.quiz.length * 0.75);
     var passou = acertos >= necessario;
-    var antes = estado.melhores[m.id] || 0;
-    if (acertos > antes) {
-      /* XP incremental: só o que ainda não foi ganho neste módulo. */
-      var ganho = (acertos - antes) * XP_ACERTO;
-      if (antes === 0) ganho += m.licoes.length * XP_LICAO;
-      estado.xp += ganho;
-      estado.melhores[m.id] = acertos;
+    var proximo = $("#btn-proximo");
+    if (!sessao.registrado) {
+      sessao.registrado = true;
+      var antes = estado.melhores[m.id] || 0;
+      if (acertos > antes) {
+        var ganho = (acertos - antes) * XP_ACERTO;
+        if (antes === 0) ganho += m.licoes.length * XP_LICAO;
+        estado.xp += ganho; sessao.xpGanho += ganho;
+        estado.melhores[m.id] = acertos;
+      }
+      if (passou && !estado.concluidos[m.id]) {
+        estado.concluidos[m.id] = true;
+        estado.xp += XP_MODULO; sessao.xpGanho += XP_MODULO;
+        confetes();
+      }
+      salvar(); renderProgresso(); renderMapa();
+      if (sessao.xpGanho > 0) xpFlutua("+" + sessao.xpGanho + " XP");
     }
-    if (passou && !estado.concluidos[m.id]) {
-      estado.concluidos[m.id] = true;
-      estado.xp += XP_MODULO;
-      confetes();
-      toast("Carimbo no passe: " + m.badge.nome + ".");
-    }
-    salvar(); renderProgresso(); renderMapa();
-    $("#resultado").textContent = passou
-      ? acertos + " de " + m.quiz.length + " — estação concluída. " + (i + 1 < modulos.length ? "A próxima estação já está liberada no quadro." : "Você completou a trilha. Seu certificado está logo abaixo!")
-      : "Você fez " + acertos + " de " + m.quiz.length + ". Precisa de " + necessario + " para concluir. Releia as explicações e tente de novo — errar aqui é grátis.";
-    if (passou && todosConcluidos()) setTimeout(function () { $("#certificado").scrollIntoView({ behavior: "smooth" }); }, 900);
+    var ultima = sessao.modulo === modulos.length - 1;
+    $("#palco").innerHTML = '<div class="passo resultado"><p class="selo">Estação ' + m.numero + " · " + m.icone + "</p>"
+      + "<h2>" + (passou ? "Estação concluída." : "Faltou pouco.") + "</h2>"
+      + '<p class="placar">' + acertos + "<small>/" + m.quiz.length + " no quiz</small></p>"
+      + (passou
+          ? '<span class="carimbo">' + esc(m.badge.nome) + "</span>"
+            + "<p>" + (ultima ? "Você percorreu a linha inteira. Seu certificado está liberado."
+                             : "Carimbo no passe. A próxima estação já está liberada no caminho.")
+            + (sessao.xpGanho ? " Você ganhou " + sessao.xpGanho + " XP nesta estação." : "") + "</p>"
+          : "<p>Você precisa de " + necessario + " acertos para concluir. Volte às lições ou refaça o quiz — errar aqui é grátis.</p>")
+      + "</div>";
+    proximo.textContent = passou
+      ? (ultima ? "Emitir certificado" : "Próxima estação")
+      : "Refazer o quiz";
+    $("#btn-voltar").style.visibility = "visible";
+    $("#btn-voltar").textContent = "Voltar ao caminho";
   }
 
-  /* Confetes leves em canvas, sem biblioteca. */
+  $("#btn-proximo").addEventListener("click", function () {
+    if (!sessao) return;
+    var m = modulos[sessao.modulo], L = m.licoes.length, Q = m.quiz.length, p = sessao.passo;
+    if (p > L && p <= L + Q && !sessao.conferida) {
+      sessao.conferida = true;
+      renderPasso();
+      return;
+    }
+    if (p === totalPassos(m) - 1) {
+      var acertos = m.quiz.reduce(function (t, q, qi) { return t + (sessao.respostas[qi] === q.correta ? 1 : 0); }, 0);
+      var passou = acertos >= Math.ceil(Q * 0.75);
+      if (passou && sessao.modulo === modulos.length - 1) { irPara("cert"); return; }
+      if (passou) { abrirEstacao(sessao.modulo + 1); return; }
+      sessao.passo = L + 1; sessao.respostas = []; sessao.conferida = false; sessao.registrado = false; sessao.xpGanho = 0;
+      renderPasso();
+      return;
+    }
+    sessao.passo++; sessao.conferida = false;
+    renderPasso();
+  });
+
+  $("#btn-voltar").addEventListener("click", function () {
+    if (!sessao) return;
+    var m = modulos[sessao.modulo];
+    if (sessao.passo === totalPassos(m) - 1) { irPara("inicio", true); return; }
+    if (sessao.passo > 0) { sessao.passo--; sessao.conferida = false; renderPasso(); }
+  });
+  $("#btn-sair").addEventListener("click", function () { irPara("inicio", true); });
+  document.addEventListener("keydown", function (ev) {
+    if (telaAtual !== "estacao") return;
+    if (ev.key === "Enter" || ev.key === "ArrowRight") { ev.preventDefault(); $("#btn-proximo").click(); }
+    if (ev.key === "ArrowLeft") { ev.preventDefault(); $("#btn-voltar").click(); }
+    if (ev.key === "Escape") irPara("inicio", true);
+  });
+
+  /* confetes leves em canvas, sem biblioteca */
   function confetes() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var c = $("#confetes"), ctx = c.getContext("2d");
     c.width = innerWidth; c.height = innerHeight;
-    var cores = ["#e2001a", "#007a3d", "#e67e00", "#005ca9", "#141414"], pecas = [];
+    var cores = ["#e6007e", "#1e1e5a", "#0a9d58", "#f29900", "#ffffff"], pecas = [];
     for (var k = 0; k < 140; k++) pecas.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4, w: 6 + Math.random() * 7, h: 9 + Math.random() * 9, vy: 2.4 + Math.random() * 3.4, vx: -1.6 + Math.random() * 3.2, r: Math.random() * Math.PI, vr: -.12 + Math.random() * .24, cor: cores[k % cores.length] });
     var inicio = performance.now();
     (function quadro(agora) {
@@ -155,87 +283,92 @@
     })(inicio);
   }
 
-  /* Certificado em canvas: nome, XP, nível, data e código de verificação. */
+  /* certificado em canvas: bilhete rosa/marinho com canhoto e carimbo */
   function codigoVerificacao(nome) {
     var s = nome + "|" + estado.xp + "|" + new Date().toISOString().slice(0, 10), h = 5381;
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
     return "TA-" + h.toString(36).toUpperCase().padStart(7, "0");
   }
   function gerarCertificado(nome) {
-    /* Bilhete-certificado: papel, faixa vermelha, canhoto picotado, série em mono. */
     var c = $("#cert-canvas"), x = c.getContext("2d"), W = c.width, H = c.height;
-    var FONTE = '"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif';
+    var FONTE = '"Nunito","Segoe UI",system-ui,sans-serif';
     var MONO = '"IBM Plex Mono",ui-monospace,Menlo,monospace';
-    x.fillStyle = "#f4f4f1"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#e2001a"; x.fillRect(0, 0, W, 92);
+    function retanguloArredondado(px, py, pw, ph, r) {
+      x.beginPath();
+      x.moveTo(px + r, py);
+      x.arcTo(px + pw, py, px + pw, py + ph, r);
+      x.arcTo(px + pw, py + ph, px, py + ph, r);
+      x.arcTo(px, py + ph, px, py, r);
+      x.arcTo(px, py, px + pw, py, r);
+      x.closePath();
+    }
+    x.fillStyle = "#fff7fb"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#e6007e"; retanguloArredondado(48, 48, W - 96, 120, 36); x.fill();
     x.fillStyle = "#ffffff"; x.textAlign = "left";
-    x.font = "900 44px " + FONTE;
-    x.fillText("TRILHA AGÊNTICA", 72, 62);
+    x.font = "900 52px " + FONTE;
+    x.fillText("Trilha Agêntica", 96, 128);
     x.textAlign = "right"; x.font = "600 30px " + MONO;
-    x.fillText("LINHA CLAUDE · PASSE COMPLETO", W - 72, 60);
-    /* canhoto */
-    var canhotoX = W - 330;
-    x.strokeStyle = "#141414"; x.lineWidth = 3;
-    x.setLineDash([10, 12]);
-    x.beginPath(); x.moveTo(canhotoX, 130); x.lineTo(canhotoX, H - 60); x.stroke();
+    x.fillText("PASSE COMPLETO", W - 96, 126);
+    var canhotoX = W - 360;
+    x.strokeStyle = "#e3b8d2"; x.lineWidth = 4;
+    x.setLineDash([4, 18]); x.lineCap = "round";
+    x.beginPath(); x.moveTo(canhotoX, 220); x.lineTo(canhotoX, H - 90); x.stroke();
     x.setLineDash([]);
-    x.fillStyle = "#141414"; x.textAlign = "left";
+    x.fillStyle = "#1e1e5a"; x.textAlign = "left";
     x.font = "600 26px " + MONO;
-    x.fillText("CANHOTO", canhotoX + 44, 210);
-    x.font = "900 64px " + FONTE;
-    x.fillText(estado.xp + " XP", canhotoX + 44, 300);
-    x.font = "600 27px " + MONO;
-    x.fillText("NÍVEL " + nivelAtual().icone, canhotoX + 44, 380);
-    x.font = "800 38px " + FONTE;
-    x.fillText(nivelAtual().nome, canhotoX + 44, 432);
-    x.font = "600 25px " + MONO;
-    x.fillText("6 / 6 ESTAÇÕES", canhotoX + 44, 540);
-    x.fillText("24 PERGUNTAS", canhotoX + 44, 592);
-    x.fillText(codigoVerificacao(nome), canhotoX + 44, 700);
-    /* carimbo */
+    x.fillText("CANHOTO", canhotoX + 52, 300);
+    x.font = "900 76px " + FONTE;
+    x.fillText(estado.xp + " XP", canhotoX + 52, 396);
+    x.font = "600 27px " + MONO; x.fillStyle = "#5a5a78";
+    x.fillText("NÍVEL " + nivelAtual().icone, canhotoX + 52, 480);
+    x.font = "900 42px " + FONTE; x.fillStyle = "#1e1e5a";
+    x.fillText(nivelAtual().nome, canhotoX + 52, 536);
+    x.font = "600 26px " + MONO; x.fillStyle = "#5a5a78";
+    x.fillText("6 / 6 ESTAÇÕES", canhotoX + 52, 640);
+    x.fillText("24 PERGUNTAS", canhotoX + 52, 692);
+    x.fillText(codigoVerificacao(nome), canhotoX + 52, 800);
     x.save();
-    x.translate(canhotoX + 150, 880); x.rotate(-0.14);
-    x.strokeStyle = "#007a3d"; x.lineWidth = 5; x.strokeRect(-128, -52, 256, 104);
-    x.fillStyle = "#007a3d"; x.textAlign = "center";
-    x.font = "600 30px " + MONO; x.fillText("CONCLUÍDO", 0, -6);
-    x.font = "600 24px " + MONO; x.fillText("FIM DA LINHA", 0, 32);
+    x.translate(canhotoX + 155, 950); x.rotate(-0.12);
+    x.strokeStyle = "#0a9d58"; x.lineWidth = 6;
+    retanguloArredondado(-140, -56, 280, 112, 20); x.stroke();
+    x.fillStyle = "#0a9d58"; x.textAlign = "center";
+    x.font = "600 32px " + MONO; x.fillText("CONCLUÍDO", 0, -4);
+    x.font = "600 25px " + MONO; x.fillText("FIM DA LINHA", 0, 36);
     x.restore();
-    /* corpo */
-    x.textAlign = "left"; x.fillStyle = "#141414";
-    x.font = "600 28px " + MONO;
-    x.fillText("CERTIFICADO DE CONCLUSÃO", 72, 240);
-    x.font = "400 36px " + FONTE; x.fillStyle = "#4a4a47";
-    x.fillText("Certificamos que", 72, 330);
-    x.fillStyle = "#141414";
-    var tamanho = 96;
+    x.textAlign = "left"; x.fillStyle = "#e6007e";
+    x.font = "600 29px " + MONO;
+    x.fillText("CERTIFICADO DE CONCLUSÃO", 96, 320);
+    x.font = "400 38px " + FONTE; x.fillStyle = "#5a5a78";
+    x.fillText("Certificamos que", 96, 412);
+    x.fillStyle = "#1e1e5a";
+    var tamanho = 98;
     x.font = "900 " + tamanho + "px " + FONTE;
-    while (x.measureText(nome).width > canhotoX - 170 && tamanho > 42) {
+    while (x.measureText(nome).width > canhotoX - 190 && tamanho > 42) {
       tamanho -= 6; x.font = "900 " + tamanho + "px " + FONTE;
     }
-    x.fillText(nome, 72, 445);
-    x.fillStyle = "#e2001a"; x.fillRect(72, 482, 190, 10);
-    x.fillStyle = "#4a4a47"; x.font = "400 37px " + FONTE;
-    x.fillText("percorreu as seis estações da trilha de agentes", 72, 580);
-    x.fillText("pessoais com Muse e os protocolos MCP, Poppy,", 72, 634);
-    x.fillText("UCP, ACP, AP2 e A2A do comércio agêntico.", 72, 688);
-    /* mapa da linha em miniatura */
-    var cores = ["#e2001a", "#007a3d", "#e67e00", "#005ca9", "#6c3483", "#141414"];
+    x.fillText(nome, 96, 530);
+    x.fillStyle = "#e6007e"; retanguloArredondado(96, 566, 200, 14, 7); x.fill();
+    x.fillStyle = "#5a5a78"; x.font = "400 38px " + FONTE;
+    x.fillText("percorreu as seis estações da trilha de agentes", 96, 668);
+    x.fillText("pessoais com Muse e os protocolos MCP, Poppy,", 96, 722);
+    x.fillText("UCP, ACP, AP2 e A2A do comércio agêntico.", 96, 776);
+    var cores = ["#e6007e", "#0a9d58", "#f29900", "#2d2d7a", "#7b2ff7", "#1e1e5a"];
     var codigos = ["DES", "MCP", "POP", "COM", "CON", "MIS"];
-    x.strokeStyle = "#141414"; x.lineWidth = 7;
-    x.beginPath(); x.moveTo(92, 800); x.lineTo(canhotoX - 110, 800); x.stroke();
+    x.strokeStyle = "#ffe3f1"; x.lineWidth = 16; x.lineCap = "round";
+    x.beginPath(); x.moveTo(116, 900); x.lineTo(canhotoX - 130, 900); x.stroke();
     for (var i = 0; i < 6; i++) {
-      var px = 92 + i * ((canhotoX - 202) / 5);
-      x.beginPath(); x.arc(px, 800, 19, 0, Math.PI * 2);
+      var px = 116 + i * ((canhotoX - 246) / 5);
+      x.beginPath(); x.arc(px, 900, 26, 0, Math.PI * 2);
       x.fillStyle = cores[i]; x.fill();
-      x.fillStyle = "#141414"; x.textAlign = "center";
-      x.font = "600 25px " + MONO;
-      x.fillText(codigos[i], px, 862);
+      x.lineWidth = 7; x.strokeStyle = "#ffffff"; x.stroke();
+      x.fillStyle = "#1e1e5a"; x.textAlign = "center";
+      x.font = "600 26px " + MONO;
+      x.fillText(codigos[i], px, 972);
     }
-    x.textAlign = "left"; x.fillStyle = "#4a4a47";
+    x.textAlign = "left"; x.fillStyle = "#5a5a78";
     x.font = "600 27px " + MONO;
     var data = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-    x.fillText(data.toUpperCase() + "  ·  JEANMEIRA.GITHUB.IO/TRILHA-AGENTES-MUSE", 72, 990);
-    x.strokeStyle = "#141414"; x.lineWidth = 4; x.strokeRect(24, 24, W - 48, H - 48);
+    x.fillText(data.toUpperCase() + "  ·  JEANMEIRA.GITHUB.IO/TRILHA-AGENTES-MUSE", 96, 1052);
     return c.toDataURL("image/png");
   }
 
@@ -254,20 +387,15 @@
   $("#cert-imprimir").addEventListener("click", function () { window.print(); });
   if (estado.nome) $("#cert-nome").value = estado.nome;
 
-  $("#btn-continuar").addEventListener("click", function (ev) {
-    if (todosConcluidos()) { ev.preventDefault(); $("#certificado").scrollIntoView({ behavior: "smooth" }); return; }
-    var i = modulos.findIndex(function (m, j) { return desbloqueado(j) && !estado.concluidos[m.id]; });
-    if (i >= 0) setTimeout(function () { abrirModulo(i); }, 60);
-  });
   $("#btn-reset").addEventListener("click", function () {
     if (!confirm("Apagar todo o progresso salvo neste navegador e recomeçar a trilha?")) return;
     estado = padrao(); salvar(); renderProgresso(); renderMapa();
-    $("#modulo").hidden = true; $("#cert-acoes").hidden = true;
+    $("#cert-acoes").hidden = true;
+    irPara("inicio", true);
     toast("Progresso apagado. De volta à estação 1.");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  /* PWA: instalação + service worker para funcionar offline. */
+  /* PWA: botão discreto, some se já instalado */
   var promptInstalar = null;
   function jaInstalado() {
     return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
